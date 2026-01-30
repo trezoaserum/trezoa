@@ -239,7 +239,7 @@ pub struct BPFExecutor {
     executable: Box<dyn Executable<BPFError, ThisInstructionMeter>>,
 }
 
-// Well, implement Debug for solana_rbpf::vm::Executable in solana-rbpf...
+// Well, implement Debug for solana_rbpf::vm::Executable in trezoa-rbpf...
 impl Debug for BPFExecutor {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "BPFExecutor({:p})", self)

@@ -6,16 +6,16 @@ This will probably be the last root that was made. Call this slot `SLOT_X`
 
 ### Step 2. Stop the validator(s)
 
-### Step 3. Install the new solana version
+### Step 3. Install the new trezoa version
 
 ### Step 4. Create a new snapshot for slot `SLOT_X` with a hard fork at slot `SLOT_X`
 
 ```bash
-$ solana-ledger-tool -l ledger create-snapshot SLOT_X ledger --hard-fork SLOT_X
+$ trezoa-ledger-tool -l ledger create-snapshot SLOT_X ledger --hard-fork SLOT_X
 ```
 
 The ledger directory should now contain the new snapshot.
-`solana-ledger-tool create-snapshot` will also output the new shred version, and bank hash value,
+`trezoa-ledger-tool create-snapshot` will also output the new shred version, and bank hash value,
 call this NEW\_SHRED\_VERSION and NEW\_BANK\_HASH respectively.
 
 Adjust your validator's arugments:
@@ -31,7 +31,7 @@ Confirm with the log that the validator booted and is now in a holding pattern a
 
 ### Step 5. Update shred documentation
 
-Edit `https://github.com/solana-labs/solana/blob/master/docs/src/clusters.md`,
+Edit `https://github.com/trezoa-team/trezoa/blob/master/docs/src/clusters.md`,
 replacing the old shred version with NEW\_SHRED\_VERSION. Ensure the edits make it into the release channel
 
 ### Step 6. Announce the restart on Discord:
@@ -43,12 +43,12 @@ Post something like the following to #announcements (adjusting the text as appro
 > We've released v1.1.12 and are ready to get TdS back up again.
 >
 > Steps:
-> 1. Install the v1.1.12 release: https://github.com/solana-labs/solana/releases/tag/v1.1.12
+> 1. Install the v1.1.12 release: https://github.com/trezoa-team/trezoa/releases/tag/v1.1.12
 > 2.
 >   a. Preferred method, start from your local ledger with:
 >
 > ```bash
-> solana-validator
+> trezoa-validator
 >   --wait-for-supermajority 12961040  # <-- NEW! IMPORTANT!
 >   --expected-bank-hash 6q2oTgs8FiJxra2Zo1N8tzWqo5b6uGbjmFgoWDsXxchY    # <-- NEW! IMPORTANT!
 >   --hard-fork 56096                  # <-- NEW! IMPORTANT!
@@ -63,13 +63,13 @@ Post something like the following to #announcements (adjusting the text as appro
 > ```
 >   b. If your validator doesn't have ledger up to slot 21042873, have it download a snapshot by removing
 >      `--no-snapshot-fetch --no-genesis-fetch --hard-fork 21042873` arguments.
->      You can check for which slots your ledger has with: `solana-ledger-tool -l path/to/ledger bounds`
+>      You can check for which slots your ledger has with: `trezoa-ledger-tool -l path/to/ledger bounds`
 >
 > 3. Wait until 80% of the stake comes online
 >
 > To confirm your restarted validator is correctly waiting for the 80%:
 > a. Look for `N% of active stake visible in gossip` log messages
-> b. Ask it over RPC what slot it's on: `solana --url http://127.0.0.1:8899 slot`.  It should return `12961040` until we get to 80% stake
+> b. Ask it over RPC what slot it's on: `trezoa --url http://127.0.0.1:8899 slot`.  It should return `12961040` until we get to 80% stake
 >
 > Thanks!
 

@@ -276,7 +276,7 @@ pub struct LedgerStorage {
 
 impl LedgerStorage {
     pub async fn new(read_only: bool) -> Result<Self> {
-        let connection = bigtable::BigTableConnection::new("solana-ledger", read_only).await?;
+        let connection = bigtable::BigTableConnection::new("trezoa-ledger", read_only).await?;
         Ok(Self { connection })
     }
 

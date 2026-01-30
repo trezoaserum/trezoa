@@ -2,11 +2,11 @@
 title: "FAQ"
 ---
 
-When writing or interacting with Solana programs, there are common questions or
+When writing or interacting with Trezoa programs, there are common questions or
 challenges that often come up. Below are resources to help answer these
 questions.
 
-If not addressed here, the Solana [#developers](https://discord.gg/RxeGBH)
+If not addressed here, the Trezoa [#developers](https://discord.gg/RxeGBH)
 Discord channel is a great resource.
 
 ## `CallDepth` error
@@ -55,7 +55,7 @@ padding between fields. If the program implements the Rust `Pack` trait then try
 packing and unpacking the instruction type `T` to determine the exact encoding
 the program expects:
 
-https://github.com/solana-labs/solana/blob/v1.4/sdk/program/src/program_pack.rs
+https://github.com/trezoa-team/trezoa/blob/v1.4/sdk/program/src/program_pack.rs
 
 ## MissingRequiredSignature
 
@@ -70,7 +70,7 @@ don't match the signer seeds used to create the program address
 
 ## `rand` Rust dependency causes compilation failure
 
-See [Rust Project Dependencies](developing-rust.md#project-dependencies)
+See [Rust Trezoa Dependencies](developing-rust.md#trezoa-dependencies)
 
 ## Rust restrictions
 

@@ -237,7 +237,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
             .takes_value(true)
             .global(true)
             .validator(is_url)
-            .help("JSON RPC URL for the solana cluster"),
+            .help("JSON RPC URL for the trezoa cluster"),
     )
     .arg(
         Arg::with_name("websocket_url")
@@ -246,7 +246,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
             .takes_value(true)
             .global(true)
             .validator(is_url)
-            .help("WebSocket URL for the solana cluster"),
+            .help("WebSocket URL for the trezoa cluster"),
     )
     .arg(
         Arg::with_name("keypair")
@@ -297,7 +297,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
     )
     .subcommand(
         SubCommand::with_name("config")
-            .about("Solana command-line tool configuration settings")
+            .about("Trezoa command-line tool configuration settings")
             .aliases(&["get", "set"])
             .setting(AppSettings::SubcommandRequiredElseHelp)
             .subcommand(

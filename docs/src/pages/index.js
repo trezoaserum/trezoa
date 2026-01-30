@@ -18,11 +18,11 @@ const features = [
     description: <>Validate transactions, secure the network, and earn rewards.</>,
   },
   {
-    title: <>🏛 Create an SPL Token</>,
-    imageUrl: "https://spl.solana.com/token",
+    title: <>🏛 Create an TPL Token</>,
+    imageUrl: "https://tpl.trezoa.com/token",
     description: (
       <>
-        Launch your own SPL Token, Solana's equivalent of ERC-20.
+        Launch your own TPL Token, Trezoa's equivalent of ERC-20.
       </>
     ),
   },
@@ -46,11 +46,11 @@ const features = [
     ),
   },
   {
-    title: <>🤯 Learn How Solana Works</>,
+    title: <>🤯 Learn How Trezoa Works</>,
     imageUrl: "cluster/overview",
     description: (
       <>
-        Get a high-level understanding of Solana's architecture.
+        Get a high-level understanding of Trezoa's architecture.
       </>
     ),
   }, //
@@ -59,7 +59,7 @@ const features = [
   //   imageUrl: "implemented-proposals/ed_overview/ed_overview",
   //   description: (
   //     <>
-  //       Solana's Economic Design provides a scalable blueprint for long term
+  //       Trezoa's Economic Design provides a scalable blueprint for long term
   //       economic development and prosperity.
   //     </>
   //   ),
@@ -92,7 +92,7 @@ function Home() {
   return (
     <Layout
       title="Homepage"
-      description="Solana Documentation"
+      description="Trezoa Documentation"
     >
       {/* <header className={clsx("hero hero--primary", styles.heroBanner)}> */}
       {/* <div className="container">

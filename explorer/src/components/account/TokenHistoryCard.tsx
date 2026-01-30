@@ -3,7 +3,7 @@ import {
   PublicKey,
   ConfirmedSignatureInfo,
   ParsedInstruction,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import { CacheEntry, FetchStatus } from "providers/cache";
 import {
   useAccountHistories,
@@ -320,7 +320,7 @@ const TokenTransactionRow = React.memo(
         }
 
         if ("parsed" in ix) {
-          if (ix.program === "spl-token") {
+          if (ix.program === "tpl-token") {
             return instructionTypeName(ix, tx);
           } else {
             return undefined;

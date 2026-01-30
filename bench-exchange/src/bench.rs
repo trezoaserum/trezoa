@@ -215,7 +215,7 @@ where
             let total_txs_sent_count = total_txs_sent_count.clone();
             let client = clients[0].clone();
             Builder::new()
-                .name("solana-exchange-transfer".to_string())
+                .name("trezoa-exchange-transfer".to_string())
                 .spawn(move || {
                     do_tx_transfers(&exit_signal, &shared_txs, &total_txs_sent_count, &client)
                 })
@@ -230,7 +230,7 @@ where
         let shared_txs = shared_txs.clone();
         let client = clients[0].clone();
         Builder::new()
-            .name("solana-exchange-swapper".to_string())
+            .name("trezoa-exchange-swapper".to_string())
             .spawn(move || {
                 swapper(
                     &exit_signal,
@@ -254,7 +254,7 @@ where
 
         let client = clients[0].clone();
         Builder::new()
-            .name("solana-exchange-trader".to_string())
+            .name("trezoa-exchange-trader".to_string())
             .spawn(move || {
                 trader(
                     &exit_signal,
@@ -279,7 +279,7 @@ where
             let sample_stats = sample_stats.clone();
             let client = client.clone();
             Builder::new()
-                .name("solana-exchange-sample".to_string())
+                .name("trezoa-exchange-sample".to_string())
                 .spawn(move || sample_txs(&exit_signal, &sample_stats, sample_period, &client))
                 .unwrap()
         })

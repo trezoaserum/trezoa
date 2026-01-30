@@ -561,7 +561,7 @@ impl Tower {
                     // So, don't re-vote on it by returning pseudo FailedSwitchThreshold, otherwise
                     // there would be slashing because of double vote on one of last_vote_ancestors.
                     // (Well, needless to say, re-creating the duplicate block must be handled properly
-                    // at the banking stage: https://github.com/solana-labs/solana/issues/8232)
+                    // at the banking stage: https://github.com/trezoa-team/trezoa/issues/8232)
                     //
                     // To be specific, the replay stage is tricked into a false perception where
                     // last_vote_ancestors is AVAILABLE for descendant-of-`switch_slot`,  stale, and
@@ -892,7 +892,7 @@ impl Tower {
                 // Normally, we goes into this clause with possible help of
                 // reconcile_blockstore_roots_with_tower()
                 if slot_history.check(last_voted_slot) == Check::TooOld {
-                    // We could try hard to anchor with other older votes, but opt to simplify the
+                    // We could try hard to trezoaanchor with other older votes, but opt to simplify the
                     // following logic
                     return Err(TowerError::TooOldTower(
                         last_voted_slot,
@@ -922,7 +922,7 @@ impl Tower {
                 // Blockstore doesn't have the tower_root slot because of
                 // (replayed_root < tower_root) in this else clause, meaning the tower is from
                 // the future from the view of blockstore.
-                // Pretend the blockstore has the future tower_root to anchor exactly with that
+                // Pretend the blockstore has the future tower_root to trezoaanchor exactly with that
                 // slot by adding tower_root to a slot history. The added slot will be newer
                 // than all slots in the slot history (remember tower_root > replayed_root),
                 // satisfying the slot history invariant.

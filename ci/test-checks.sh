@@ -86,10 +86,10 @@ _ scripts/cargo-for-all-lock-files.sh +"$rust_stable" audit "${cargo_audit_ignor
 {
   cd programs/bpf
   _ "$cargo" stable audit
-  for project in rust/*/ ; do
-    echo "+++ do_bpf_checks $project"
+  for trezoa in rust/*/ ; do
+    echo "+++ do_bpf_checks $trezoa"
     (
-      cd "$project"
+      cd "$trezoa"
       _ "$cargo" stable fmt -- --check
       _ "$cargo" nightly test
       _ "$cargo" nightly clippy -- --deny=warnings \

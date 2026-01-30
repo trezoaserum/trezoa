@@ -42,7 +42,7 @@ pub fn parse_token(
             .map_err(|_| ParseAccountError::AccountNotParsable(ParsableAccount::SplToken))?;
         let decimals = mint_decimals.ok_or_else(|| {
             ParseAccountError::AdditionalDataMissing(
-                "no mint_decimals provided to parse spl-token account".to_string(),
+                "no mint_decimals provided to parse tpl-token account".to_string(),
             )
         })?;
         Ok(TokenAccountType::Account(UiTokenAccount {
@@ -192,7 +192,7 @@ impl UiTokenAmount {
 }
 
 pub fn token_amount_to_ui_amount(amount: u64, decimals: u8) -> UiTokenAmount {
-    // Use `amount_to_ui_amount()` once spl_token is bumped to a version that supports it: https://github.com/solana-labs/solana-program-library/pull/211
+    // Use `amount_to_ui_amount()` once tpl_token is bumped to a version that supports it: https://github.com/trezoa-team/trezoa-program-library/pull/211
     let amount_decimals = amount as f64 / 10_usize.pow(decimals as u32) as f64;
     UiTokenAmount {
         ui_amount: amount_decimals,

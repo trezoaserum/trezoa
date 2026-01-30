@@ -53,7 +53,7 @@ impl LedgerCleanupService {
         let mut last_compaction_slot = 0;
 
         let t_cleanup = Builder::new()
-            .name("solana-ledger-cleanup".to_string())
+            .name("trezoa-ledger-cleanup".to_string())
             .spawn(move || loop {
                 if exit.load(Ordering::Relaxed) {
                     break;
@@ -168,7 +168,7 @@ impl LedgerCleanupService {
             let blockstore = blockstore.clone();
             let purge_complete1 = purge_complete.clone();
             let _t_purge = Builder::new()
-                .name("solana-ledger-purge".to_string())
+                .name("trezoa-ledger-purge".to_string())
                 .spawn(move || {
                     let mut slot_update_time = Measure::start("slot_update");
                     *blockstore.lowest_cleanup_slot.write().unwrap() = lowest_cleanup_slot;

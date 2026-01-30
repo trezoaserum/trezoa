@@ -133,7 +133,7 @@ mod test {
         assert_eq!(
             parse(&MEMO_PROGRAM_ID, &memo_instruction, &[]).unwrap(),
             ParsedInstruction {
-                program: "spl-memo".to_string(),
+                program: "tpl-memo".to_string(),
                 program_id: MEMO_PROGRAM_ID.to_string(),
                 parsed: json!("🦖"),
             }

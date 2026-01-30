@@ -1,4 +1,4 @@
-//! The `rpc_service` module implements the Solana JSON RPC service.
+//! The `rpc_service` module implements the Trezoa JSON RPC service.
 
 use crate::{
     bigtable_upload_service::BigTableUploadService,
@@ -332,7 +332,7 @@ impl JsonRpcService {
 
         let (close_handle_sender, close_handle_receiver) = channel();
         let thread_hdl = Builder::new()
-            .name("solana-jsonrpc".to_string())
+            .name("trezoa-jsonrpc".to_string())
             .spawn(move || {
                 let mut io = MetaIoHandler::default();
                 let rpc = RpcSolImpl;
@@ -458,7 +458,7 @@ mod tests {
             optimistically_confirmed_bank,
         );
         let thread = rpc_service.thread_hdl.thread();
-        assert_eq!(thread.name().unwrap(), "solana-jsonrpc");
+        assert_eq!(thread.name().unwrap(), "trezoa-jsonrpc");
 
         assert_eq!(
             10_000,

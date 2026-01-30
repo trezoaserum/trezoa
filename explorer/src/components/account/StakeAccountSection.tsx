@@ -10,7 +10,7 @@ import {
   StakeAccountType,
 } from "validators/accounts/stake";
 import BN from "bn.js";
-import { StakeActivationData } from "@solana/web3.js";
+import { StakeActivationData } from "@trezoa/web3.js";
 
 const MAX_EPOCH = new BN(2).pow(new BN(64)).sub(new BN(1));
 
@@ -101,14 +101,14 @@ function OverviewCard({
           </td>
         </tr>
         <tr>
-          <td>Balance (SOL)</td>
+          <td>Balance (TRZ)</td>
           <td className="text-lg-right text-uppercase">
             {lamportsToSolString(account.lamports || 0)}
           </td>
         </tr>
         {stakeAccount.meta && (
           <tr>
-            <td>Rent Reserve (SOL)</td>
+            <td>Rent Reserve (TRZ)</td>
             <td className="text-lg-right">
               {lamportsToSolString(stakeAccount.meta.rentExemptReserve)}
             </td>
@@ -175,7 +175,7 @@ function DelegationCard({
         {stake && (
           <>
             <tr>
-              <td>Delegated Stake (SOL)</td>
+              <td>Delegated Stake (TRZ)</td>
               <td className="text-lg-right">
                 {lamportsToSolString(stake.delegation.stake)}
               </td>
@@ -184,14 +184,14 @@ function DelegationCard({
             {activation && (
               <>
                 <tr>
-                  <td>Active Stake (SOL)</td>
+                  <td>Active Stake (TRZ)</td>
                   <td className="text-lg-right">
                     {lamportsToSolString(activation.active)}
                   </td>
                 </tr>
 
                 <tr>
-                  <td>Inactive Stake (SOL)</td>
+                  <td>Inactive Stake (TRZ)</td>
                   <td className="text-lg-right">
                     {lamportsToSolString(activation.inactive)}
                   </td>

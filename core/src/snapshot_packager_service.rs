@@ -26,7 +26,7 @@ impl SnapshotPackagerService {
         let cluster_info = cluster_info.clone();
 
         let t_snapshot_packager = Builder::new()
-            .name("solana-snapshot-packager".to_string())
+            .name("trezoa-snapshot-packager".to_string())
             .spawn(move || {
                 let mut hashes = vec![];
                 if let Some(starting_snapshot_hash) = starting_snapshot_hash {

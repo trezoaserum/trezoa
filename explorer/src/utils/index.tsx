@@ -52,12 +52,12 @@ export function lamportsToSolString(
   lamports: number | BN,
   maximumFractionDigits: number = 9
 ): ReactNode {
-  const sol = lamportsToSol(lamports);
+  const trz = lamportsToSol(lamports);
   return (
     <>
       ◎
       <span className="text-monospace">
-        {new Intl.NumberFormat("en-US", { maximumFractionDigits }).format(sol)}
+        {new Intl.NumberFormat("en-US", { maximumFractionDigits }).format(trz)}
       </span>
     </>
   );

@@ -1,19 +1,19 @@
 [package]
-name = "solana-measure"
+name = "trezoa-measure"
 description = "Blockchain, Rebuilt for Scale"
 version = "1.5.0"
-documentation = "https://docs.rs/solana"
-homepage = "https://solana.com/"
+documentation = "https://docs.rs/trezoa"
+homepage = "https://trezoa.com/"
 readme = "../README.md"
-repository = "https://github.com/solana-labs/solana"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 license = "Apache-2.0"
 edition = "2018"
 
 [dependencies]
 log = "0.4.8"
-solana-sdk = { path = "../sdk", version = "1.5.0" }
-solana-metrics = { path = "../metrics", version = "1.5.0" }
+trezoa-sdk = { path = "../sdk", version = "1.5.0" }
+trezoa-metrics = { path = "../metrics", version = "1.5.0" }
 
 [target."cfg(unix)".dependencies]
 jemallocator = "0.3.2"

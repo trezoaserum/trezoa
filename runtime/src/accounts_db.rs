@@ -487,7 +487,7 @@ fn make_min_priority_thread_pool() -> ThreadPool {
     // Use lower thread count to reduce priority.
     let num_threads = std::cmp::max(2, num_cpus::get() / 4);
     rayon::ThreadPoolBuilder::new()
-        .thread_name(|i| format!("solana-accounts-cleanup-{}", i))
+        .thread_name(|i| format!("trezoa-accounts-cleanup-{}", i))
         .num_threads(num_threads)
         .build()
         .unwrap()
@@ -526,7 +526,7 @@ impl Default for AccountsDB {
             file_size: DEFAULT_FILE_SIZE,
             thread_pool: rayon::ThreadPoolBuilder::new()
                 .num_threads(num_threads)
-                .thread_name(|i| format!("solana-accounts-db-{}", i))
+                .thread_name(|i| format!("trezoa-accounts-db-{}", i))
                 .build()
                 .unwrap(),
             thread_pool_clean: make_min_priority_thread_pool(),

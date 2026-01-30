@@ -1,4 +1,4 @@
-//! The `rpc` module implements the Solana RPC interface.
+//! The `rpc` module implements the Trezoa RPC interface.
 
 use crate::{
     cluster_info::ClusterInfo,
@@ -181,7 +181,7 @@ impl JsonRpcRequestProcessor {
             // BlockCommitmentCache should hold an `Arc<Bank>` everywhere it currently holds
             // a slot.
             //
-            // For more information, see https://github.com/solana-labs/solana/issues/11078
+            // For more information, see https://github.com/trezoa-team/trezoa/issues/11078
             warn!(
                 "Bank with {:?} not found at slot: {:?}",
                 commitment_level, slot
@@ -935,7 +935,7 @@ impl JsonRpcRequestProcessor {
     ) -> Vec<Signature> {
         if self.config.enable_rpc_transaction_history {
             // TODO: Add bigtable_ledger_storage support as a part of
-            // https://github.com/solana-labs/solana/pull/10928
+            // https://github.com/trezoa-team/trezoa/pull/10928
             let end_slot = min(
                 end_slot,
                 self.block_commitment_cache
@@ -1820,8 +1820,8 @@ pub trait RpcSol {
         config: Option<RpcStakeConfig>,
     ) -> Result<RpcStakeActivation>;
 
-    // SPL Token-specific RPC endpoints
-    // See https://github.com/solana-labs/solana-program-library/releases/tag/token-v2.0.0 for
+    // TPL Token-specific RPC endpoints
+    // See https://github.com/trezoa-team/trezoa-program-library/releases/tag/token-v2.0.0 for
     // program details
 
     #[rpc(meta, name = "getTokenAccountBalance")]
@@ -4557,7 +4557,7 @@ pub mod tests {
         let expected = json!({
             "jsonrpc": "2.0",
             "result": {
-                "solana-core": version.to_string(),
+                "trezoa-core": version.to_string(),
                 "feature-set": version.feature_set,
             },
             "id": 1
@@ -5684,7 +5684,7 @@ pub mod tests {
         assert_eq!(
             result["result"]["value"]["data"],
             json!({
-                "program": "spl-token",
+                "program": "tpl-token",
                 "space": TokenAccount::get_packed_len(),
                 "parsed": {
                     "type": "account",
@@ -5726,7 +5726,7 @@ pub mod tests {
         assert_eq!(
             result["result"]["value"]["data"],
             json!({
-                "program": "spl-token",
+                "program": "tpl-token",
                 "space": Mint::get_packed_len(),
                 "parsed": {
                     "type": "mint",

@@ -1,12 +1,12 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 edition = "2018"
-name = "solana-remote-wallet"
+name = "trezoa-remote-wallet"
 description = "Blockchain, Rebuilt for Scale"
 version = "1.5.0"
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 
 [dependencies]
 base32 = "0.4.0"
@@ -18,7 +18,7 @@ num-derive = { version = "0.3" }
 num-traits = { version = "0.2" }
 parking_lot = "0.10"
 semver = "0.9"
-solana-sdk = { path = "../sdk", version = "1.5.0" }
+trezoa-sdk = { path = "../sdk", version = "1.5.0" }
 thiserror = "1.0"
 url = "2.1.1"
 
@@ -30,7 +30,7 @@ linux-shared-libusb = ["hidapi/linux-shared-libusb"]
 linux-shared-hidraw = ["hidapi/linux-shared-hidraw"]
 
 [[bin]]
-name = "solana-ledger-udev"
+name = "trezoa-ledger-udev"
 path = "src/bin/ledger-udev.rs"
 
 [package.metadata.docs.rs]

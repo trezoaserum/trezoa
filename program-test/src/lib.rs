@@ -1,4 +1,4 @@
-//! The solana-program-test provides a BanksClient-based test framework BPF programs
+//! The trezoa-program-test provides a BanksClient-based test framework BPF programs
 
 use {
     async_trait::async_trait,
@@ -37,7 +37,7 @@ use {
     },
 };
 
-// Export types so test clients can limit their solana crate dependencies
+// Export types so test clients can limit their trezoa crate dependencies
 pub use solana_banks_client::BanksClient;
 
 #[macro_use]
@@ -151,7 +151,7 @@ pub fn builtin_process_instruction(
     result
 }
 
-/// Converts a `solana-program`-style entrypoint into the runtime's entrypoint style, for
+/// Converts a `trezoa-program`-style entrypoint into the runtime's entrypoint style, for
 /// use with `ProgramTest::add_program`
 #[macro_export]
 macro_rules! processor {
@@ -358,7 +358,7 @@ fn read_file<P: AsRef<Path>>(path: P) -> Vec<u8> {
     file_data
 }
 
-mod spl_token {
+mod tpl_token {
     solana_sdk::declare_id!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 }
 mod spl_memo {
@@ -368,7 +368,7 @@ mod spl_associated_token_account {
     solana_sdk::declare_id!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 }
 static SPL_PROGRAMS: &[(Pubkey, &[u8])] = &[
-    (spl_token::ID, include_bytes!("programs/spl_token-2.0.6.so")),
+    (tpl_token::ID, include_bytes!("programs/tpl_token-2.0.6.so")),
     (spl_memo::ID, include_bytes!("programs/spl_memo-1.0.0.so")),
     (
         spl_associated_token_account::ID,
@@ -576,7 +576,7 @@ impl ProgramTest {
     /// Start the test client
     ///
     /// Returns a `BanksClient` interface into the test environment as well as a payer `Keypair`
-    /// with SOL for sending transactions
+    /// with TRZ for sending transactions
     pub async fn start(self) -> (BanksClient, Keypair, Hash) {
         {
             use std::sync::Once;
@@ -613,7 +613,7 @@ impl ProgramTest {
             bank.add_builtin(&loader.0, loader.1, loader.2);
         }
 
-        // Add commonly-used SPL programs as a convenience to the user
+        // Add commonly-used TPL programs as a convenience to the user
         for (program_id, elf) in SPL_PROGRAMS.iter() {
             bank.store_account(
                 program_id,

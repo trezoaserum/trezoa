@@ -17,10 +17,10 @@ pub fn build_balance_message(lamports: u64, use_lamports_unit: bool, show_unit: 
         };
         format!("{:?}{}", lamports, unit)
     } else {
-        let sol = lamports_to_sol(lamports);
-        let sol_str = format!("{:.9}", sol);
+        let trz = lamports_to_sol(lamports);
+        let sol_str = format!("{:.9}", trz);
         let pretty_sol = sol_str.trim_end_matches('0').trim_end_matches('.');
-        let unit = if show_unit { " SOL" } else { "" };
+        let unit = if show_unit { " TRZ" } else { "" };
         format!("{}{}", pretty_sol, unit)
     }
 }

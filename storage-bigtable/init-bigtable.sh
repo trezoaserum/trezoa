@@ -5,7 +5,7 @@
 
 set -e
 
-instance=solana-ledger
+instance=trezoa-ledger
 
 cbt=(
   cbt
@@ -13,7 +13,7 @@ cbt=(
   "$instance"
 )
 if [[ -n $BIGTABLE_EMULATOR_HOST ]]; then
-  cbt+=(-project emulator)
+  cbt+=(-trezoa emulator)
 fi
 
 for table in blocks tx tx-by-addr; do

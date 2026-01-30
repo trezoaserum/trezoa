@@ -1,2 +1,2 @@
-Helper project to build Rust bindings for BigTable, to avoid requiring all
-Solana developers have protoc installed
+Helper trezoa to build Rust bindings for BigTable, to avoid requiring all
+Trezoa developers have protoc installed

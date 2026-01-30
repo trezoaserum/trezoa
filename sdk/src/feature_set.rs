@@ -103,7 +103,7 @@ lazy_static! {
         (deprecate_rewards_sysvar::id(), "deprecate unused rewards sysvar"),
         (pico_inflation::id(), "pico-inflation"),
         (full_inflation::id(), "full-inflation"),
-        (spl_token_v2_multisig_fix::id(), "spl-token multisig fix"),
+        (spl_token_v2_multisig_fix::id(), "tpl-token multisig fix"),
         (bpf_loader2_program::id(), "bpf_loader2 program"),
         (bpf_compute_budget_balancing::id(), "compute budget balancing"),
         (sha256_syscall_enabled::id(), "sha256 syscall"),

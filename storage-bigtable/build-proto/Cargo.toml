@@ -1,12 +1,12 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.com>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.com>"]
 description = "Blockchain, Rebuilt for Scale"
 edition = "2018"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 license = "Apache-2.0"
 name = "proto"
 publish = false
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 version = "1.5.0"
 
 [workspace]

@@ -2,23 +2,23 @@
 # Note: This crate must be built using build.sh
 
 [package]
-name = "solana-bpf-rust-noop"
+name = "trezoa-bpf-rust-noop"
 version = "0.1.0"
-description = "Solana BPF noop program written in Rust"
-authors = ["Solana Maintainers <maintainers@solana.com>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa BPF noop program written in Rust"
+authors = ["Trezoa Maintainers <maintainers@trezoa.com>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 edition = "2018"
 
 [dependencies]
 num-derive = "0.2"
 num-traits = "0.2"
-solana-sdk = { git = "https://github.com/solana-labs/solana", default-features = false }
+trezoa-sdk = { git = "https://github.com/trezoa-team/trezoa", default-features = false }
 thiserror = "1.0"
 
 [features]
-program = ["solana-sdk/program"]
+program = ["trezoa-sdk/program"]
 default = ["program"]
 
 [workspace]

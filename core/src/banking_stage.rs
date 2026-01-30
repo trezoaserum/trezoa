@@ -126,9 +126,9 @@ impl BankingStage {
                 let transaction_status_sender = transaction_status_sender.clone();
                 let gossip_vote_sender = gossip_vote_sender.clone();
                 Builder::new()
-                    .name("solana-banking-stage-tx".to_string())
+                    .name("trezoa-banking-stage-tx".to_string())
                     .spawn(move || {
-                        thread_mem_usage::datapoint("solana-banking-stage-tx");
+                        thread_mem_usage::datapoint("trezoa-banking-stage-tx");
                         Self::process_loop(
                             my_pubkey,
                             &verified_receiver,

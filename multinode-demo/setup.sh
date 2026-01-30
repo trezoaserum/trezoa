@@ -34,9 +34,9 @@ args=(
                         "$SOLANA_CONFIG_DIR"/bootstrap-validator/stake-account.json
 )
 
-"$SOLANA_ROOT"/fetch-spl.sh
-if [[ -r spl-genesis-args.sh ]]; then
-  SPL_GENESIS_ARGS=$(cat "$SOLANA_ROOT"/spl-genesis-args.sh)
+"$SOLANA_ROOT"/fetch-tpl.sh
+if [[ -r tpl-genesis-args.sh ]]; then
+  SPL_GENESIS_ARGS=$(cat "$SOLANA_ROOT"/tpl-genesis-args.sh)
   #shellcheck disable=SC2207
   #shellcheck disable=SC2206
   args+=($SPL_GENESIS_ARGS)

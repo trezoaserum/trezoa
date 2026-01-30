@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# solana-cli integration sanity test
+# trezoa-cli integration sanity test
 #
 set -e
 

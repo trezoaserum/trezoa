@@ -1,11 +1,11 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 edition = "2018"
-name = "solana-banking-bench"
+name = "trezoa-banking-bench"
 version = "1.5.0"
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 publish = false
 
 [dependencies]
@@ -14,16 +14,16 @@ crossbeam-channel = "0.4"
 log = "0.4.6"
 rand = "0.7.0"
 rayon = "1.4.0"
-solana-core = { path = "../core", version = "1.5.0" }
-solana-clap-utils = { path = "../clap-utils", version = "1.5.0" }
-solana-streamer = { path = "../streamer", version = "1.5.0" }
-solana-perf = { path = "../perf", version = "1.5.0" }
-solana-ledger = { path = "../ledger", version = "1.5.0" }
-solana-logger = { path = "../logger", version = "1.5.0" }
-solana-runtime = { path = "../runtime", version = "1.5.0" }
-solana-measure = { path = "../measure", version = "1.5.0" }
-solana-sdk = { path = "../sdk", version = "1.5.0" }
-solana-version = { path = "../version", version = "1.5.0" }
+trezoa-core = { path = "../core", version = "1.5.0" }
+trezoa-clap-utils = { path = "../clap-utils", version = "1.5.0" }
+trezoa-streamer = { path = "../streamer", version = "1.5.0" }
+trezoa-perf = { path = "../perf", version = "1.5.0" }
+trezoa-ledger = { path = "../ledger", version = "1.5.0" }
+trezoa-logger = { path = "../logger", version = "1.5.0" }
+trezoa-runtime = { path = "../runtime", version = "1.5.0" }
+trezoa-measure = { path = "../measure", version = "1.5.0" }
+trezoa-sdk = { path = "../sdk", version = "1.5.0" }
+trezoa-version = { path = "../version", version = "1.5.0" }
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]

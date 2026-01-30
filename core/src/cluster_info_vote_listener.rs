@@ -257,7 +257,7 @@ impl ClusterInfoVoteListener {
             unbounded();
         let (verified_vote_transactions_sender, verified_vote_transactions_receiver) = unbounded();
         let listen_thread = Builder::new()
-            .name("solana-cluster_info_vote_listener".to_string())
+            .name("trezoa-cluster_info_vote_listener".to_string())
             .spawn(move || {
                 let _ = Self::recv_loop(
                     exit_,
@@ -271,7 +271,7 @@ impl ClusterInfoVoteListener {
         let exit_ = exit.clone();
         let poh_recorder = poh_recorder.clone();
         let bank_send_thread = Builder::new()
-            .name("solana-cluster_info_bank_send".to_string())
+            .name("trezoa-cluster_info_bank_send".to_string())
             .spawn(move || {
                 let _ = Self::bank_send_loop(
                     exit_,
@@ -284,7 +284,7 @@ impl ClusterInfoVoteListener {
 
         let exit_ = exit.clone();
         let send_thread = Builder::new()
-            .name("solana-cluster_info_process_votes".to_string())
+            .name("trezoa-cluster_info_process_votes".to_string())
             .spawn(move || {
                 let _ = Self::process_votes_loop(
                     exit_,

@@ -84,7 +84,7 @@ fn process_transaction(
         // Only look for stake instructions in the last instruction of a
         // transaction.  This ensures that the `meta.post_balances` for the
         // transaction reflects the account balances after the stake instruction
-        // executed.  At this time the `solana` cli will only create transactions with the stake
+        // executed.  At this time the `trezoa` cli will only create transactions with the stake
         // instruction as the last instruction.
         if !last_instruction {
             datapoint_error!(
@@ -587,7 +587,7 @@ mod test {
             2 * one_sol,
         );
 
-        // Withdraw 1 sol from system 1 to make it non-compliant
+        // Withdraw 1 trz from system 1 to make it non-compliant
         rpc_client
             .send_transaction_with_config(
                 &system_transaction::transfer(
@@ -626,7 +626,7 @@ mod test {
             2 * one_sol,
         );
 
-        // Withdraw 1 sol - 1 lamport from system 2, it's still compliant
+        // Withdraw 1 trz - 1 lamport from system 2, it's still compliant
         rpc_client
             .send_transaction_with_config(
                 &system_transaction::transfer(

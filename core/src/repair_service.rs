@@ -146,7 +146,7 @@ impl RepairService {
         verified_vote_receiver: VerifiedVoteReceiver,
     ) -> Self {
         let t_repair = Builder::new()
-            .name("solana-repair-service".to_string())
+            .name("trezoa-repair-service".to_string())
             .spawn(move || {
                 Self::run(
                     &blockstore,

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Location } from "history";
-import { AccountBalancePair } from "@solana/web3.js";
+import { AccountBalancePair } from "@trezoa/web3.js";
 import { useRichList, useFetchRichList, Status } from "providers/richList";
 import { LoadingCard } from "./common/LoadingCard";
 import { ErrorCard } from "./common/ErrorCard";
@@ -90,7 +90,7 @@ export function TopAccountsCard() {
               <tr>
                 <th className="text-muted">Rank</th>
                 <th className="text-muted">Address</th>
-                <th className="text-muted text-right">Balance (SOL)</th>
+                <th className="text-muted text-right">Balance (TRZ)</th>
                 <th className="text-muted text-right">% of {header} Supply</th>
               </tr>
             </thead>

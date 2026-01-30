@@ -1,4 +1,4 @@
-//! @brief Solana Native program entry point
+//! @brief Trezoa Native program entry point
 
 use crate::{instruction::InstructionError, keyed_account::KeyedAccount, pubkey::Pubkey};
 
@@ -43,7 +43,7 @@ macro_rules! declare_name {
                 // See the `respan!` macro for more details.
                 // This should use `crate::respan!` once
                 // https://github.com/rust-lang/rust/pull/72121 is merged:
-                // see https://github.com/solana-labs/solana/issues/10933.
+                // see https://github.com/trezoa-team/trezoa/issues/10933.
                 // For now, we need to use `::solana_sdk`
                 //
                 // `respan!` respans the path `$crate::id`, which we then call (hence the extra

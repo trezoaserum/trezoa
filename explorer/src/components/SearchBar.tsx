@@ -62,12 +62,12 @@ export function SearchBar() {
 }
 
 const SEARCHABLE_PROGRAMS: ProgramName[] = [
-  "Break Solana Program",
+  "Break Trezoa Program",
   "Config Program",
   "Stake Program",
   "System Program",
   "Vote Program",
-  "SPL Token Program",
+  "TPL Token Program",
   "Memo Program",
 ];
 

@@ -227,7 +227,7 @@ mod tests {
     #[test]
     #[serial]
     fn test_counter() {
-        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("solana=info"))
+        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("trezoa=info"))
             .try_init()
             .ok();
         let _readlock = get_env_lock().read();
@@ -259,7 +259,7 @@ mod tests {
     #[test]
     #[serial]
     fn test_metricsrate() {
-        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("solana=info"))
+        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("trezoa=info"))
             .try_init()
             .ok();
         let _readlock = get_env_lock().read();
@@ -277,7 +277,7 @@ mod tests {
     #[test]
     #[serial]
     fn test_metricsrate_env() {
-        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("solana=info"))
+        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("trezoa=info"))
             .try_init()
             .ok();
         let _writelock = get_env_lock().write();
@@ -303,7 +303,7 @@ mod tests {
     #[test]
     #[serial]
     fn test_lograte() {
-        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("solana=info"))
+        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("trezoa=info"))
             .try_init()
             .ok();
         let _readlock = get_env_lock().read();
@@ -324,7 +324,7 @@ mod tests {
     #[test]
     #[serial]
     fn test_lograte_env() {
-        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("solana=info"))
+        env_logger::Builder::from_env(env_logger::Env::new().default_filter_or("trezoa=info"))
             .try_init()
             .ok();
         assert_ne!(DEFAULT_LOG_RATE, 0);

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Builds known downstream projects against local solana source
+# Builds known downstream projects against local trezoa source
 #
 
 set -e
@@ -21,19 +21,19 @@ update_solana_dependencies() {
   declare tomls=()
   while IFS='' read -r line; do tomls+=("$line"); done < <(find "$1" -name Cargo.toml)
 
-  sed -i -e "s#\(solana-program = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
-  sed -i -e "s#\(solana-sdk = \"\).*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
-  sed -i -e "s#\(solana-sdk = { version = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
-  sed -i -e "s#\(solana-client = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
-  sed -i -e "s#\(solana-client = { version = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoa-program = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoa-sdk = \"\).*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoa-sdk = { version = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoa-client = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
+  sed -i -e "s#\(trezoa-client = { version = \"\)[^\"]*\(\"\)#\1$solana_ver\2#g" "${tomls[@]}" || return $?
 }
 
 patch_crates_io() {
   cat >> "$1" <<EOF
 [patch.crates-io]
-solana-client = { path = "$solana_dir/client" }
-solana-program = { path = "$solana_dir/sdk/program" }
-solana-sdk = { path = "$solana_dir/sdk" }
+trezoa-client = { path = "$solana_dir/client" }
+trezoa-program = { path = "$solana_dir/sdk/program" }
+trezoa-sdk = { path = "$solana_dir/sdk" }
 EOF
 }
 
@@ -41,7 +41,7 @@ example_helloworld() {
   (
     set -x
     rm -rf example-helloworld
-    git clone https://github.com/solana-labs/example-helloworld.git
+    git clone https://github.com/trezoa-team/example-helloworld.git
     cd example-helloworld
 
     update_solana_dependencies src/program-rust
@@ -55,18 +55,18 @@ example_helloworld() {
   )
 }
 
-spl() {
+tpl() {
   (
     set -x
-    rm -rf spl
-    git clone https://github.com/solana-labs/solana-program-library.git spl
-    cd spl
+    rm -rf tpl
+    git clone https://github.com/trezoa-team/trezoa-program-library.git tpl
+    cd tpl
 
     ./patch.crates-io.sh "$solana_dir"
 
     $cargo build
 
-    # Generic `cargo test`/`cargo test-bpf` disabled due to BPF VM interface changes between Solana 1.4
+    # Generic `cargo test`/`cargo test-bpf` disabled due to BPF VM interface changes between Trezoa 1.4
     # and 1.5...
     #$cargo test
     #$cargo_test_bpf
@@ -81,7 +81,7 @@ serum_dex() {
   (
     set -x
     rm -rf serum-dex
-    git clone https://github.com/project-serum/serum-dex.git
+    git clone https://github.com/trezoa-serum/serum-dex.git
     cd serum-dex
     # TODO: Remove next line and debug build failure
     git checkout 937e26da947ff04047b5dd1bde0939e000534429
@@ -103,5 +103,5 @@ serum_dex() {
 
 
 _ example_helloworld
-_ spl
+_ tpl
 _ serum_dex

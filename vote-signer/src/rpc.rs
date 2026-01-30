@@ -21,7 +21,7 @@ impl VoteSignerRpcService {
         let request_processor = LocalVoteSigner::default();
         let exit = exit.clone();
         let thread_hdl = Builder::new()
-            .name("solana-vote-signer-jsonrpc".to_string())
+            .name("trezoa-vote-signer-jsonrpc".to_string())
             .spawn(move || {
                 let mut io = MetaIoHandler::default();
                 let rpc = VoteSignerRpcImpl;

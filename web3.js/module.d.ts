@@ -1,4 +1,4 @@
-declare module '@solana/web3.js' {
+declare module '@trezoa/web3.js' {
   import * as BufferLayout from 'buffer-layout';
 
   // === src/publickey.js ===
@@ -239,7 +239,7 @@ declare module '@solana/web3.js' {
   };
 
   export type Version = {
-    'solana-core': string;
+    'trezoa-core': string;
     'feature-set'?: number;
   };
 

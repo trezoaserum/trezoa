@@ -1,12 +1,12 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 edition = "2018"
-name = "solana-vote-signer"
-description = "Solana Vote Signing Service"
+name = "trezoa-vote-signer"
+description = "Trezoa Vote Signing Service"
 version = "1.5.0"
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 
 [dependencies]
 clap = "2.33"
@@ -15,17 +15,17 @@ jsonrpc-derive = "15.0.0"
 jsonrpc-http-server = "15.0.0"
 log = "0.4.8"
 serde_json = "1.0.56"
-solana-clap-utils = { path = "../clap-utils", version = "1.5.0" }
-solana-metrics = { path = "../metrics", version = "1.5.0" }
-solana-sdk = { path = "../sdk", version = "1.5.0" }
-solana-version = { path = "../version", version = "1.5.0" }
+trezoa-clap-utils = { path = "../clap-utils", version = "1.5.0" }
+trezoa-metrics = { path = "../metrics", version = "1.5.0" }
+trezoa-sdk = { path = "../sdk", version = "1.5.0" }
+trezoa-version = { path = "../version", version = "1.5.0" }
 
 [lib]
 crate-type = ["lib"]
 name = "solana_vote_signer"
 
 [[bin]]
-name = "solana-vote-signer"
+name = "trezoa-vote-signer"
 path = "src/bin/main.rs"
 
 [package.metadata.docs.rs]

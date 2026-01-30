@@ -13,7 +13,7 @@ module.exports = {
         label: "Web Wallets",
         items: [
           "wallet-guide/web-wallets",
-          "wallet-guide/solflare",
+          "wallet-guide/trzflare",
         ],
       },
       {
@@ -48,7 +48,7 @@ module.exports = {
     ],
     "Command Line": [
       "cli",
-      "cli/install-solana-cli-tools",
+      "cli/install-trezoa-cli-tools",
       "cli/conventions",
       "cli/choose-a-cluster",
       "cli/transfer-tokens",
@@ -114,29 +114,29 @@ module.exports = {
         type: "category",
         label: "Incenvitized Testnet",
         items: [
-          "tour-de-sol",
+          "tour-de-trz",
           {
             type: "category",
             label: "Registration",
             items: [
-              "tour-de-sol/registration/how-to-register",
-              "tour-de-sol/registration/terms-of-participation",
-              "tour-de-sol/registration/rewards",
-              "tour-de-sol/registration/confidentiality",
-              "tour-de-sol/registration/validator-registration-and-rewards-faq",
+              "tour-de-trz/registration/how-to-register",
+              "tour-de-trz/registration/terms-of-participation",
+              "tour-de-trz/registration/rewards",
+              "tour-de-trz/registration/confidentiality",
+              "tour-de-trz/registration/validator-registration-and-rewards-faq",
             ],
           },
           {
             type: "category",
             label: "Participation",
             items: [
-              "tour-de-sol/participation/validator-technical-requirements",
-              "tour-de-sol/participation/validator-public-key-registration",
-              "tour-de-sol/participation/steps-to-create-a-validator",
+              "tour-de-trz/participation/validator-technical-requirements",
+              "tour-de-trz/participation/validator-public-key-registration",
+              "tour-de-trz/participation/steps-to-create-a-validator",
             ],
           },
-          "tour-de-sol/useful-links",
-          "tour-de-sol/submitting-bugs",
+          "tour-de-trz/useful-links",
+          "tour-de-trz/submitting-bugs",
         ],
       },
       "running-validator/validator-troubleshoot",

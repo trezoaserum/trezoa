@@ -43,7 +43,7 @@ impl ClusterSlotsService {
         Self::initialize_lowest_slot(id, &blockstore, &cluster_info);
         Self::initialize_epoch_slots(&blockstore, &cluster_info, &completed_slots_receiver);
         let t_cluster_slots_service = Builder::new()
-            .name("solana-cluster-slots-service".to_string())
+            .name("trezoa-cluster-slots-service".to_string())
             .spawn(move || {
                 Self::run(
                     blockstore,

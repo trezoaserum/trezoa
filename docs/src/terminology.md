@@ -10,7 +10,7 @@ A persistent file addressed by [public key](terminology.md#public-key) and with 
 
 ## app
 
-A front-end application that interacts with a Solana cluster.
+A front-end application that interacts with a Trezoa cluster.
 
 ## bank state
 
@@ -116,7 +116,7 @@ A digital fingerprint of a sequence of bytes.
 
 ## inflation
 
-An increase in token supply over time used to fund rewards for validation and to fund continued development of Solana.
+An increase in token supply over time used to fund rewards for validation and to fund continued development of Trezoa.
 
 ## instruction
 
@@ -128,7 +128,7 @@ A [public key](terminology.md#public-key) and corresponding [private key](termin
 
 ## lamport
 
-A fractional [native token](terminology.md#native-token) with the value of 0.000000001 [sol](terminology.md#sol).
+A fractional [native token](terminology.md#native-token) with the value of 0.000000001 [trz](terminology.md#trz).
 
 ## leader
 
@@ -222,9 +222,9 @@ The period of time for which a [leader](terminology.md#leader) ingests transacti
 
 A set of constraints that once satisfied, signal to a program that some predefined account updates are permitted.
 
-## sol
+## trz
 
-The [native token](terminology.md#native-token) tracked by a [cluster](terminology.md#cluster) recognized by the company Solana.
+The [native token](terminology.md#native-token) tracked by a [cluster](terminology.md#cluster) recognized by the company Trezoa.
 
 ## stake
 

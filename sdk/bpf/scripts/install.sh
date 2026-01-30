@@ -61,7 +61,7 @@ get() {
   declare version=$1
   declare dirname=$2
   declare job=$3
-  declare cache_root=~/.cache/solana
+  declare cache_root=~/.cache/trezoa
   declare cache_dirname="$cache_root/$version/$dirname"
   declare cache_partial_dirname="$cache_dirname"_partial
 
@@ -132,9 +132,9 @@ if [[ ! -e llvm-native-$version.md || ! -e llvm-native ]]; then
     rm -rf llvm-native*
     rm -rf xargo
     job="download \
-           https://github.com/solana-labs/llvm-builder/releases/download \
+           https://github.com/trezoa-team/llvm-builder/releases/download \
            $version \
-           solana-llvm-$machine.tar.bz2 \
+           trezoa-llvm-$machine.tar.bz2 \
            llvm-native"
     get $version llvm-native "$job"
   )
@@ -153,9 +153,9 @@ if [[ ! -e rust-bpf-$machine-$version.md || ! -e rust-bpf-$machine ]]; then
     rm -rf rust-bpf-$machine*
     rm -rf xargo
     job="download \
-           https://github.com/solana-labs/rust-bpf-builder/releases/download \
+           https://github.com/trezoa-team/rust-bpf-builder/releases/download \
            $version \
-           solana-rust-bpf-$machine.tar.bz2 \
+           trezoa-rust-bpf-$machine.tar.bz2 \
            rust-bpf-$machine"
     get $version rust-bpf-$machine "$job"
 
@@ -181,7 +181,7 @@ if [[ ! -e rust-bpf-sysroot-$version.md || ! -e rust-bpf-sysroot ]]; then
     rm -rf rust-bpf-sysroot*
     rm -rf xargo
     job="clone \
-           https://github.com/solana-labs/rust-bpf-sysroot.git \
+           https://github.com/trezoa-team/rust-bpf-sysroot.git \
            $version"
     get $version rust-bpf-sysroot "$job"
   )

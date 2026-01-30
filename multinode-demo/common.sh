@@ -23,9 +23,9 @@ if [[ -n $USE_INSTALL || ! -f "$SOLANA_ROOT"/Cargo.toml ]]; then
   solana_program() {
     declare program="$1"
     if [[ -z $program ]]; then
-      printf "solana"
+      printf "trezoa"
     else
-      printf "solana-%s" "$program"
+      printf "trezoa-%s" "$program"
     fi
   }
 else
@@ -34,13 +34,13 @@ else
     declare crate="$program"
     if [[ -z $program ]]; then
       crate="cli"
-      program="solana"
+      program="trezoa"
     else
-      program="solana-$program"
+      program="trezoa-$program"
     fi
 
     if [[ -r "$SOLANA_ROOT/$crate"/Cargo.toml ]]; then
-      maybe_package="--package solana-$crate"
+      maybe_package="--package trezoa-$crate"
     fi
     if [[ -n $NDEBUG ]]; then
       maybe_release=--release

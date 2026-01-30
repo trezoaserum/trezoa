@@ -43,11 +43,11 @@ skip)
 esac
 
 case $clientToRun in
-solana-bench-tps)
+trezoa-bench-tps)
   net/scripts/rsync-retry.sh -vPrc \
-    "$entrypointIp":~/solana/config/bench-tps"$clientIndex".yml ./client-accounts.yml
+    "$entrypointIp":~/trezoa/config/bench-tps"$clientIndex".yml ./client-accounts.yml
   clientCommand="\
-    solana-bench-tps \
+    trezoa-bench-tps \
       --entrypoint $entrypointIp:8001 \
       --faucet $entrypointIp:9900 \
       --duration 7500 \
@@ -57,12 +57,12 @@ solana-bench-tps)
       --read-client-keys ./client-accounts.yml \
   "
   ;;
-solana-bench-exchange)
-  solana-keygen new --no-passphrase -fso bench.keypair
+trezoa-bench-exchange)
+  trezoa-keygen new --no-passphrase -fso bench.keypair
   net/scripts/rsync-retry.sh -vPrc \
-    "$entrypointIp":~/solana/config/bench-exchange"$clientIndex".yml ./client-accounts.yml
+    "$entrypointIp":~/trezoa/config/bench-exchange"$clientIndex".yml ./client-accounts.yml
   clientCommand="\
-    solana-bench-exchange \
+    trezoa-bench-exchange \
       --entrypoint $entrypointIp:8001 \
       --faucet $entrypointIp:9900 \
       --threads $threadCount \
@@ -77,7 +77,7 @@ solana-bench-exchange)
 idle)
   # Add the faucet keypair to idle clients for convenience
   net/scripts/rsync-retry.sh -vPrc \
-    "$entrypointIp":~/solana/config/faucet.json ~/solana/
+    "$entrypointIp":~/trezoa/config/faucet.json ~/trezoa/
   exit 0
   ;;
 *)
@@ -86,9 +86,9 @@ idle)
 esac
 
 
-cat > ~/solana/on-reboot <<EOF
+cat > ~/trezoa/on-reboot <<EOF
 #!/usr/bin/env bash
-cd ~/solana
+cd ~/trezoa
 
 PATH="$HOME"/.cargo/bin:"$PATH"
 export USE_INSTALL=1
@@ -115,10 +115,10 @@ tmux new -s "$clientToRun" -d "
   done
 "
 EOF
-chmod +x ~/solana/on-reboot
-echo "@reboot ~/solana/on-reboot" | crontab -
+chmod +x ~/trezoa/on-reboot
+echo "@reboot ~/trezoa/on-reboot" | crontab -
 
-~/solana/on-reboot
+~/trezoa/on-reboot
 
 sleep 1
 tmux capture-pane -t "$clientToRun" -p -S -100

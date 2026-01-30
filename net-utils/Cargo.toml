@@ -1,11 +1,11 @@
 [package]
-name = "solana-net-utils"
+name = "trezoa-net-utils"
 version = "1.5.0"
-description = "Solana Network Utilities"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa Network Utilities"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 edition = "2018"
 
 [dependencies]
@@ -18,9 +18,9 @@ rand = "0.7.0"
 serde = "1.0.112"
 serde_derive = "1.0.103"
 socket2 = "0.3.15"
-solana-clap-utils = { path = "../clap-utils", version = "1.5.0" }
-solana-logger = { path = "../logger", version = "1.5.0" }
-solana-version = { path = "../version", version = "1.5.0" }
+trezoa-clap-utils = { path = "../clap-utils", version = "1.5.0" }
+trezoa-logger = { path = "../logger", version = "1.5.0" }
+trezoa-version = { path = "../version", version = "1.5.0" }
 tokio = "0.1"
 url = "2.1.1"
 
@@ -28,11 +28,11 @@ url = "2.1.1"
 name = "solana_net_utils"
 
 [[bin]]
-name = "solana-ip-address"
+name = "trezoa-ip-address"
 path = "src/bin/ip_address.rs"
 
 [[bin]]
-name = "solana-ip-address-server"
+name = "trezoa-ip-address-server"
 path = "src/bin/ip_address_server.rs"
 
 [package.metadata.docs.rs]

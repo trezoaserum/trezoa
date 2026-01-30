@@ -1787,7 +1787,7 @@ impl ClusterInfo {
             .build()
             .unwrap();
         Builder::new()
-            .name("solana-gossip".to_string())
+            .name("trezoa-gossip".to_string())
             .spawn(move || {
                 let mut last_push = timestamp();
                 let mut last_contact_info_trace = timestamp();
@@ -1799,7 +1799,7 @@ impl ClusterInfo {
                 let mut generate_pull_requests = true;
                 loop {
                     let start = timestamp();
-                    thread_mem_usage::datapoint("solana-gossip");
+                    thread_mem_usage::datapoint("trezoa-gossip");
                     if self.contact_debug_interval != 0
                         && start - last_contact_info_trace > self.contact_debug_interval
                     {
@@ -2851,11 +2851,11 @@ impl ClusterInfo {
         let exit = exit.clone();
         let recycler = PacketsRecycler::default();
         Builder::new()
-            .name("solana-listen".to_string())
+            .name("trezoa-listen".to_string())
             .spawn(move || {
                 let thread_pool = ThreadPoolBuilder::new()
                     .num_threads(std::cmp::min(get_thread_count(), 8))
-                    .thread_name(|i| format!("sol-gossip-work-{}", i))
+                    .thread_name(|i| format!("trz-gossip-work-{}", i))
                     .build()
                     .unwrap();
                 let mut last_print = Instant::now();
@@ -2879,7 +2879,7 @@ impl ClusterInfo {
                             r_gossip.crds.len()
                         );
                     }
-                    thread_mem_usage::datapoint("solana-listen");
+                    thread_mem_usage::datapoint("trezoa-listen");
                 }
             })
             .unwrap()

@@ -101,7 +101,7 @@ fn test_bpf_package(
 
     spawn(&config.cargo_build_bpf, &build_bpf_args);
 
-    // Pass --bpf-out-dir along to the solana-program-test crate
+    // Pass --bpf-out-dir along to the trezoa-program-test crate
     env::set_var("BPF_OUT_DIR", bpf_out_dir);
 
     cargo_args.insert(0, "test");
@@ -175,7 +175,7 @@ fn main() {
                 .long("bpf-sdk")
                 .value_name("PATH")
                 .takes_value(true)
-                .help("Path to the Solana BPF SDK"),
+                .help("Path to the Trezoa BPF SDK"),
         )
         .arg(
             Arg::with_name("features")

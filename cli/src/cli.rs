@@ -372,11 +372,11 @@ pub enum CliError {
     ClientError(#[from] ClientError),
     #[error("command not recognized: {0}")]
     CommandNotRecognized(String),
-    #[error("insufficient funds for fee ({0} SOL)")]
+    #[error("insufficient funds for fee ({0} TRZ)")]
     InsufficientFundsForFee(f64),
-    #[error("insufficient funds for spend ({0} SOL)")]
+    #[error("insufficient funds for spend ({0} TRZ)")]
     InsufficientFundsForSpend(f64),
-    #[error("insufficient funds for spend ({0} SOL) and fee ({1} SOL)")]
+    #[error("insufficient funds for spend ({0} TRZ) and fee ({1} TRZ)")]
     InsufficientFundsForSpendAndFee(f64, f64),
     #[error(transparent)]
     InvalidNonce(nonce_utils::Error),
@@ -1198,11 +1198,11 @@ fn process_deploy(
             divider
         );
         eprintln!(
-            "`solana-keygen recover` and the following {}-word seed phrase,",
+            "`trezoa-keygen recover` and the following {}-word seed phrase,",
             WORDS
         );
         eprintln!(
-            "then pass it as the [PROGRAM_ADDRESS_SIGNER] argument to `solana deploy ...`\n{}\n{}\n{}",
+            "then pass it as the [PROGRAM_ADDRESS_SIGNER] argument to `trezoa deploy ...`\n{}\n{}\n{}",
             divider, phrase, divider
         );
     }
@@ -1530,7 +1530,7 @@ pub fn process_command(config: &CliConfig) -> ProcessResult {
         // Get address of this client
         CliCommand::Address => Ok(format!("{}", config.pubkey()?)),
 
-        // Return software version of solana-cli and cluster entrypoint node
+        // Return software version of trezoa-cli and cluster entrypoint node
         CliCommand::Catchup {
             node_pubkey,
             node_json_rpc_url,
@@ -1984,7 +1984,7 @@ pub fn process_command(config: &CliConfig) -> ProcessResult {
 
         // Wallet Commands
 
-        // Request an airdrop from Solana Faucet;
+        // Request an airdrop from Trezoa Faucet;
         CliCommand::Airdrop {
             faucet_host,
             faucet_port,
@@ -2199,7 +2199,7 @@ pub fn app<'ab, 'v>(name: &str, about: &'ab str, version: &'v str) -> App<'ab, '
                         .takes_value(true)
                         .validator(is_amount)
                         .required(true)
-                        .help("The airdrop amount to request, in SOL"),
+                        .help("The airdrop amount to request, in TRZ"),
                 )
                 .arg(
                     pubkey!(Arg::with_name("to")
@@ -2221,7 +2221,7 @@ pub fn app<'ab, 'v>(name: &str, about: &'ab str, version: &'v str) -> App<'ab, '
                     Arg::with_name("lamports")
                         .long("lamports")
                         .takes_value(false)
-                        .help("Display balance in lamports instead of SOL"),
+                        .help("Display balance in lamports instead of TRZ"),
                 )
                 .arg(commitment_arg_with_default("max")),
         )
@@ -2319,7 +2319,7 @@ pub fn app<'ab, 'v>(name: &str, about: &'ab str, version: &'v str) -> App<'ab, '
                     Arg::with_name("allow_excessive_balance")
                         .long("allow-excessive-deploy-account-balance")
                         .takes_value(false)
-                        .help("Use the designated program id, even if the account already holds a large balance of SOL")
+                        .help("Use the designated program id, even if the account already holds a large balance of TRZ")
                 )
                 .arg(commitment_arg_with_default("max")),
         )
@@ -2340,7 +2340,7 @@ pub fn app<'ab, 'v>(name: &str, about: &'ab str, version: &'v str) -> App<'ab, '
                         .takes_value(true)
                         .validator(is_amount_or_all)
                         .required(true)
-                        .help("The amount to send, in SOL; accepts keyword ALL"),
+                        .help("The amount to send, in TRZ; accepts keyword ALL"),
                 )
                 .offline_args()
                 .nonce_args(false)
@@ -2375,7 +2375,7 @@ pub fn app<'ab, 'v>(name: &str, about: &'ab str, version: &'v str) -> App<'ab, '
                         .takes_value(true)
                         .validator(is_amount_or_all)
                         .required(true)
-                        .help("The amount to send, in SOL; accepts keyword ALL"),
+                        .help("The amount to send, in TRZ; accepts keyword ALL"),
                 )
                 .arg(
                     pubkey!(Arg::with_name("from")
@@ -2416,7 +2416,7 @@ pub fn app<'ab, 'v>(name: &str, about: &'ab str, version: &'v str) -> App<'ab, '
                     Arg::with_name("lamports")
                         .long("lamports")
                         .takes_value(false)
-                        .help("Display balance in lamports instead of SOL"),
+                        .help("Display balance in lamports instead of TRZ"),
                 ),
         )
         .validator_info_subcommands()
@@ -2770,7 +2770,7 @@ mod tests {
             pubkey: None,
             use_lamports_unit: false,
         };
-        assert_eq!(process_command(&config).unwrap(), "0.00000005 SOL");
+        assert_eq!(process_command(&config).unwrap(), "0.00000005 TRZ");
 
         let good_signature = Signature::new(&bs58::decode(SIGNATURE).into_vec().unwrap());
         config.command = CliCommand::Confirm(good_signature);
@@ -3061,7 +3061,7 @@ mod tests {
             arg_name: "".to_string(),
         };
 
-        //Test Transfer Subcommand, SOL
+        //Test Transfer Subcommand, TRZ
         let from_keypair = keypair_from_seed(&[0u8; 32]).unwrap();
         let from_pubkey = from_keypair.pubkey();
         let from_string = from_pubkey.to_string();

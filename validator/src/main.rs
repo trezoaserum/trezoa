@@ -538,7 +538,7 @@ fn start_logger(logfile: Option<String>) -> Option<JoinHandle<()>> {
 
     solana_logger::setup_with_default(
         &[
-            "solana=info,solana_runtime::message_processor=error", /* info logging for all solana modules */
+            "trezoa=info,solana_runtime::message_processor=error", /* info logging for all trezoa modules */
             "rpc=trace",   /* json_rpc request/response logging */
         ]
         .join(","),
@@ -775,7 +775,7 @@ fn rpc_bootstrap(
                 )
                 .unwrap_or_else(|err| {
                     // Consider failures here to be more likely due to user error (eg,
-                    // incorrect `solana-validator` command-line arguments) rather than the
+                    // incorrect `trezoa-validator` command-line arguments) rather than the
                     // RPC node failing.
                     //
                     // Power users can always use the `--no-check-vote-account` option to
@@ -1511,7 +1511,7 @@ pub fn main() {
                 SocketAddr::new(rpc_bind_address, rpc_port),
                 SocketAddr::new(rpc_bind_address, rpc_port + 1),
                 // +2 is skipped to avoid a conflict with the websocket port (which is +2) in web3.js
-                // This odd port shifting is tracked at https://github.com/solana-labs/solana/issues/12250
+                // This odd port shifting is tracked at https://github.com/trezoa-team/trezoa/issues/12250
                 SocketAddr::new(rpc_bind_address, rpc_port + 3),
             )
         }),
@@ -1680,7 +1680,7 @@ pub fn main() {
         let logfile = matches
             .value_of("logfile")
             .map(|s| s.into())
-            .unwrap_or_else(|| format!("solana-validator-{}.log", identity_keypair.pubkey()));
+            .unwrap_or_else(|| format!("trezoa-validator-{}.log", identity_keypair.pubkey()));
 
         if logfile == "-" {
             None

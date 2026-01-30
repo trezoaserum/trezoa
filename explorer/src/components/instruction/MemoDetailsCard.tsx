@@ -1,5 +1,5 @@
 import React from "react";
-import { ParsedInstruction, SignatureResult } from "@solana/web3.js";
+import { ParsedInstruction, SignatureResult } from "@trezoa/web3.js";
 import { InstructionCard } from "./InstructionCard";
 import { wrap } from "utils";
 

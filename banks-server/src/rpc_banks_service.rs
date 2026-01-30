@@ -1,4 +1,4 @@
-//! The `rpc_banks_service` module implements the Solana Banks RPC API.
+//! The `rpc_banks_service` module implements the Trezoa Banks RPC API.
 
 use crate::banks_server::start_tcp_server;
 use futures::{future::FutureExt, pin_mut, prelude::stream::StreamExt, select};
@@ -78,7 +78,7 @@ impl RpcBanksService {
         let block_commitment_cache = block_commitment_cache.clone();
         let exit = exit.clone();
         let thread_hdl = Builder::new()
-            .name("solana-rpc-banks".to_string())
+            .name("trezoa-rpc-banks".to_string())
             .spawn(move || {
                 Self::run(
                     listen_addr,

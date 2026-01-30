@@ -1,17 +1,17 @@
 [package]
-name = "solana-sdk"
+name = "trezoa-sdk"
 version = "1.5.0"
-description = "Solana SDK"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
-homepage = "https://solana.com/"
+description = "Trezoa SDK"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+homepage = "https://trezoa.com/"
 license = "Apache-2.0"
 edition = "2018"
 
 [features]
 # "program" feature is a legacy feature retained to support v1.3 and older
 # programs.  New development should not use this feature.  Instead use the
-# solana-program crate
+# trezoa-program crate
 program = []
 
 default = [
@@ -27,8 +27,8 @@ full = [
     "rand_chacha",
     "serde_json",
     "ed25519-dalek",
-    "solana-logger",
-    "solana-crate-features",
+    "trezoa-logger",
+    "trezoa-crate-features",
     "libsecp256k1",
     "sha3",
     "digest",
@@ -61,12 +61,12 @@ serde_json = { version = "1.0.56", optional = true }
 sha2 = "0.8.2"
 thiserror = "1.0"
 ed25519-dalek = { version = "=1.0.0-pre.4", optional = true }
-solana-crate-features = { path = "../crate-features", version = "1.5.0", optional = true }
-solana-logger = { path = "../logger", version = "1.5.0", optional = true }
-solana-frozen-abi = { path = "../frozen-abi", version = "1.5.0" }
-solana-frozen-abi-macro = { path = "../frozen-abi/macro", version = "1.5.0" }
-solana-program = { path = "program", version = "1.5.0" }
-solana-sdk-macro = { path = "macro", version = "1.5.0" }
+trezoa-crate-features = { path = "../crate-features", version = "1.5.0", optional = true }
+trezoa-logger = { path = "../logger", version = "1.5.0", optional = true }
+trezoa-frozen-abi = { path = "../frozen-abi", version = "1.5.0" }
+trezoa-frozen-abi-macro = { path = "../frozen-abi/macro", version = "1.5.0" }
+trezoa-program = { path = "program", version = "1.5.0" }
+trezoa-sdk-macro = { path = "macro", version = "1.5.0" }
 rustversion = "1.0.3"
 libsecp256k1 = { version = "0.3.5", optional = true }
 sha3 = { version = "0.9.1", optional = true }

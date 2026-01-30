@@ -15,7 +15,7 @@ use std::{
 fn main() -> Result<(), Box<dyn error::Error>> {
     let default_keypair = solana_cli_config::Config::default().keypair_path;
 
-    solana_logger::setup_with_default("solana=info");
+    solana_logger::setup_with_default("trezoa=info");
     solana_metrics::set_panic_hook("faucet");
     let matches = App::new(crate_name!())
         .about(crate_description!())
@@ -43,14 +43,14 @@ fn main() -> Result<(), Box<dyn error::Error>> {
                 .alias("cap")
                 .value_name("NUM")
                 .takes_value(true)
-                .help("Request limit for time slice, in SOL"),
+                .help("Request limit for time slice, in TRZ"),
         )
         .arg(
             Arg::with_name("per_request_cap")
                 .long("per-request-cap")
                 .value_name("NUM")
                 .takes_value(true)
-                .help("Request limit for a single request, in SOL"),
+                .help("Request limit for a single request, in TRZ"),
         )
         .get_matches();
 

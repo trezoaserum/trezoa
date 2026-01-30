@@ -1,5 +1,5 @@
 import React from "react";
-import { ParsedInstruction, TransactionInstruction } from "@solana/web3.js";
+import { ParsedInstruction, TransactionInstruction } from "@trezoa/web3.js";
 import { Address } from "components/common/Address";
 import { wrap } from "utils";
 

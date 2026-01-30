@@ -173,7 +173,7 @@ impl ClusterQuerySubCommands for App<'_, '_> {
             .arg(commitment_arg()),
         )
         .subcommand(
-            SubCommand::with_name("supply").about("Get information about the cluster supply of SOL")
+            SubCommand::with_name("supply").about("Get information about the cluster supply of TRZ")
             .arg(
                 Arg::with_name("print_accounts")
                     .long("print-accounts")
@@ -183,7 +183,7 @@ impl ClusterQuerySubCommands for App<'_, '_> {
             .arg(commitment_arg()),
         )
         .subcommand(
-            SubCommand::with_name("total-supply").about("Get total number of SOL")
+            SubCommand::with_name("total-supply").about("Get total number of TRZ")
             .setting(AppSettings::Hidden)
             .arg(commitment_arg()),
         )
@@ -292,7 +292,7 @@ impl ClusterQuerySubCommands for App<'_, '_> {
                     Arg::with_name("lamports")
                         .long("lamports")
                         .takes_value(false)
-                        .help("Display balance in lamports instead of SOL"),
+                        .help("Display balance in lamports instead of TRZ"),
                 ),
         )
         .subcommand(
@@ -303,7 +303,7 @@ impl ClusterQuerySubCommands for App<'_, '_> {
                     Arg::with_name("lamports")
                         .long("lamports")
                         .takes_value(false)
-                        .help("Display balance in lamports instead of SOL"),
+                        .help("Display balance in lamports instead of TRZ"),
                 )
                 .arg(commitment_arg()),
         )
@@ -1045,7 +1045,7 @@ pub fn process_supply(
 
 pub fn process_total_supply(rpc_client: &RpcClient, config: &CliConfig) -> ProcessResult {
     let total_supply = rpc_client.total_supply_with_commitment(config.commitment)?;
-    Ok(format!("{} SOL", lamports_to_sol(total_supply)))
+    Ok(format!("{} TRZ", lamports_to_sol(total_supply)))
 }
 
 pub fn process_get_transaction_count(rpc_client: &RpcClient, config: &CliConfig) -> ProcessResult {

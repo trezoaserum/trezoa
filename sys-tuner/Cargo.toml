@@ -1,21 +1,21 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 edition = "2018"
-name = "solana-sys-tuner"
-description = "The solana cluster system tuner daemon"
+name = "trezoa-sys-tuner"
+description = "The trezoa cluster system tuner daemon"
 version = "1.5.0"
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 publish = true
 
 [dependencies]
 clap = "2.33.1"
 log = "0.4.8"
 libc = "0.2.72"
-solana-clap-utils = { path = "../clap-utils", version = "1.5.0" }
-solana-logger = { path = "../logger", version = "1.5.0" }
-solana-version = { path = "../version", version = "1.5.0" }
+trezoa-clap-utils = { path = "../clap-utils", version = "1.5.0" }
+trezoa-logger = { path = "../logger", version = "1.5.0" }
+trezoa-version = { path = "../version", version = "1.5.0" }
 
 [target."cfg(unix)".dependencies]
 unix_socket2 = "0.5.4"
@@ -27,7 +27,7 @@ sysctl = "0.4.0"
 name = "solana_sys_tuner"
 
 [[bin]]
-name = "solana-sys-tuner"
+name = "trezoa-sys-tuner"
 path = "src/main.rs"
 
 [package.metadata.docs.rs]

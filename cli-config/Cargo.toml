@@ -1,12 +1,12 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 edition = "2018"
-name = "solana-cli-config"
+name = "trezoa-cli-config"
 description = "Blockchain, Rebuilt for Scale"
 version = "1.5.0"
-repository = "https://github.com/solana-labs/solana"
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 
 [dependencies]
 dirs-next = "2.0.0"

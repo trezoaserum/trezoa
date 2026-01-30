@@ -4,14 +4,14 @@ title: Validator
 
 ## History
 
-When we first started Solana, the goal was to de-risk our TPS claims. We knew
+When we first started Trezoa, the goal was to de-risk our TPS claims. We knew
 that between optimistic concurrency control and sufficiently long leader slots,
 that PoS consensus was not the biggest risk to TPS. It was GPU-based signature
 verification, software pipelining and concurrent banking. Thus, the TPU was
 born. After topping 100k TPS, we split the team into one group working toward
 710k TPS and another to flesh out the validator pipeline. Hence, the TVU was
 born. The current architecture is a consequence of incremental development with
-that ordering and project priorities. It is not a reflection of what we ever
+that ordering and trezoa priorities. It is not a reflection of what we ever
 believed was the most technically elegant cross-section of those technologies.
 In the context of leader rotation, the strong distinction between leading and
 validating is blurred.
@@ -44,11 +44,11 @@ schedule.
 
 - Hoist FetchStage and BroadcastStage out of TPU
 - BankForks renamed to Banktree
-- TPU moves to new socket-free crate called solana-tpu.
+- TPU moves to new socket-free crate called trezoa-tpu.
 - TPU's BankingStage absorbs ReplayStage
 - TVU goes away
 - New RepairStage absorbs Shred Fetch Stage and repair requests
 - JSON RPC Service is optional - used for debugging. It should instead be part
-  of a separate `solana-blockstreamer` executable.
+  of a separate `trezoa-blockstreamer` executable.
 - New MulticastStage absorbs retransmit part of RetransmitStage
 - MulticastStage downstream of Blockstore

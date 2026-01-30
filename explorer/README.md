@@ -1,14 +1,14 @@
 <p align="center">
-    <img alt="Solana" src="https://i.imgur.com/OMnvVEz.png" width="250" />
+    <img alt="Trezoa" src="https://i.imgur.com/nGubBV8.jpg" width="250" />
 </p>
 
-# Solana Explorer
+# Trezoa Explorer
 
 ## Development
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This trezoa was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-In the project directory, you can run:
+In the trezoa directory, you can run:
 
 ### `npm start`
 

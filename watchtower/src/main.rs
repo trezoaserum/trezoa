@@ -42,7 +42,7 @@ fn get_config() -> Config {
         .version(solana_version::version!())
         .after_help("ADDITIONAL HELP:
         To receive a Slack, Discord and/or Telegram notification on sanity failure,
-        define environment variables before running `solana-watchtower`:
+        define environment variables before running `trezoa-watchtower`:
 
         export SLACK_WEBHOOK=...
         export DISCORD_WEBHOOK=...
@@ -54,7 +54,7 @@ fn get_config() -> Config {
 
         To receive a Twilio SMS notification on failure, having a Twilio account,
         and a sending number owned by that account,
-        define environment variable before running `solana-watchtower`:
+        define environment variable before running `trezoa-watchtower`:
 
         export TWILIO_CONFIG='ACCOUNT=<account>,TOKEN=<securityToken>,TO=<receivingNumber>,FROM=<sendingNumber>'")
         .arg({
@@ -177,7 +177,7 @@ fn get_cluster_info(
 }
 
 fn main() -> Result<(), Box<dyn error::Error>> {
-    solana_logger::setup_with_default("solana=info");
+    solana_logger::setup_with_default("trezoa=info");
     solana_metrics::set_panic_hook("watchtower");
 
     let config = get_config();
@@ -275,8 +275,8 @@ fn main() -> Result<(), Box<dyn error::Error>> {
 
                     if let Some(balance) = validator_balances.get(&validator_identity) {
                         if *balance < sol_to_lamports(10.) {
-                            // At 1 SOL/day for validator voting fees, this gives over a week to
-                            // find some more SOL
+                            // At 1 TRZ/day for validator voting fees, this gives over a week to
+                            // find some more TRZ
                             failures.push((
                                 "balance",
                                 format!("{} has {}", formatted_validator_identity, Sol(*balance)),
@@ -299,7 +299,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
 
         if let Some((failure_test_name, failure_error_message)) = &failure {
             let notification_msg = format!(
-                "solana-watchtower: Error: {}: {}",
+                "trezoa-watchtower: Error: {}: {}",
                 failure_test_name, failure_error_message
             );
             num_consecutive_failures += 1;
@@ -332,7 +332,7 @@ fn main() -> Result<(), Box<dyn error::Error>> {
                     humantime::format_duration(alarm_duration)
                 );
                 info!("{}", all_clear_msg);
-                notifier.send(&format!("solana-watchtower: {}", all_clear_msg));
+                notifier.send(&format!("trezoa-watchtower: {}", all_clear_msg));
             }
             last_notification_msg = "".into();
             last_success = Instant::now();

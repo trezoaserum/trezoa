@@ -1,18 +1,18 @@
 [package]
-name = "solana-failure-program"
+name = "trezoa-failure-program"
 version = "1.5.0"
-description = "Solana failure program"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa failure program"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 edition = "2018"
 
 [dependencies]
-solana-sdk = { path = "../../sdk", version = "1.5.0" }
+trezoa-sdk = { path = "../../sdk", version = "1.5.0" }
 
 [dev-dependencies]
-solana-runtime = { path = "../../runtime", version = "1.5.0" }
+trezoa-runtime = { path = "../../runtime", version = "1.5.0" }
 
 [lib]
 crate-type = ["lib", "cdylib"]

@@ -1,11 +1,11 @@
 [package]
-name = "solana-rayon-threadlimit"
+name = "trezoa-rayon-threadlimit"
 version = "1.5.0"
-description = "solana-rayon-threadlimit"
-homepage = "https://solana.com/"
+description = "trezoa-rayon-threadlimit"
+homepage = "https://trezoa.com/"
 readme = "../README.md"
-repository = "https://github.com/solana-labs/solana"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 license = "Apache-2.0"
 edition = "2018"
 

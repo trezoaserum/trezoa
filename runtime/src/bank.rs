@@ -86,7 +86,7 @@ use std::{
     time::Duration,
 };
 
-// Partial SPL Token v2.0.x declarations inlined to avoid an external dependency on the spl-token crate
+// Partial TPL Token v2.0.x declarations inlined to avoid an external dependency on the tpl-token crate
 pub mod inline_spl_token_v2_0 {
     solana_sdk::declare_id!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
     pub mod native_mint {
@@ -4419,8 +4419,8 @@ impl Bank {
             };
 
             // As a workaround for
-            // https://github.com/solana-labs/solana-program-library/issues/374, ensure that the
-            // spl-token 2 native mint account is owned by the spl-token 2 program.
+            // https://github.com/trezoa-team/trezoa-program-library/issues/374, ensure that the
+            // tpl-token 2 native mint account is owned by the tpl-token 2 program.
             let store = if let Some(existing_native_mint_account) =
                 self.get_account(&inline_spl_token_v2_0::native_mint::id())
             {

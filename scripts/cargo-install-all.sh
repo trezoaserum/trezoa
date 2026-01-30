@@ -60,12 +60,12 @@ if [[ $CI_OS_NAME = windows ]]; then
   # Limit windows to end-user command-line tools.  Full validator support is not
   # yet available on windows
   BINS=(
-    solana
-    solana-install
-    solana-install-init
-    solana-keygen
-    solana-stake-accounts
-    solana-tokens
+    trezoa
+    trezoa-install
+    trezoa-install-init
+    trezoa-keygen
+    trezoa-stake-accounts
+    trezoa-tokens
   )
 else
   ./fetch-perf-libs.sh
@@ -79,30 +79,30 @@ else
   BINS=(
     cargo-build-bpf
     cargo-test-bpf
-    solana
-    solana-bench-exchange
-    solana-bench-tps
-    solana-dos
-    solana-faucet
-    solana-gossip
-    solana-install
-    solana-install-init
-    solana-keygen
-    solana-ledger-tool
-    solana-log-analyzer
-    solana-net-shaper
-    solana-stake-accounts
-    solana-stake-monitor
-    solana-stake-o-matic
-    solana-sys-tuner
-    solana-tokens
-    solana-validator
-    solana-watchtower
+    trezoa
+    trezoa-bench-exchange
+    trezoa-bench-tps
+    trezoa-dos
+    trezoa-faucet
+    trezoa-gossip
+    trezoa-install
+    trezoa-install-init
+    trezoa-keygen
+    trezoa-ledger-tool
+    trezoa-log-analyzer
+    trezoa-net-shaper
+    trezoa-stake-accounts
+    trezoa-stake-monitor
+    trezoa-stake-o-matic
+    trezoa-sys-tuner
+    trezoa-tokens
+    trezoa-validator
+    trezoa-watchtower
   )
 
-  #XXX: Ensure `solana-genesis` is built LAST!
-  # See https://github.com/solana-labs/solana/issues/5826
-  BINS+=(solana-genesis)
+  #XXX: Ensure `trezoa-genesis` is built LAST!
+  # See https://github.com/trezoa-team/trezoa/issues/5826
+  BINS+=(trezoa-genesis)
 fi
 
 binArgs=()
@@ -117,7 +117,7 @@ mkdir -p "$installDir/bin"
   # shellcheck disable=SC2086 # Don't want to double quote $rust_version
   "$cargo" $maybeRustVersion build $maybeReleaseFlag "${binArgs[@]}"
   # shellcheck disable=SC2086 # Don't want to double quote $rust_version
-  "$cargo" $maybeRustVersion install spl-token-cli --root "$installDir"
+  "$cargo" $maybeRustVersion install tpl-token-cli --root "$installDir"
 )
 
 for bin in "${BINS[@]}"; do

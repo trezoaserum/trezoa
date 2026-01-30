@@ -11,7 +11,7 @@ import {
   TransactionSignature,
   SystemProgram,
   SystemInstruction,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import { lamportsToSolString } from "utils";
 import { UnknownDetailsCard } from "components/instruction/UnknownDetailsCard";
 import { SystemDetailsCard } from "components/instruction/system/SystemDetailsCard";
@@ -278,7 +278,7 @@ function StatusCard({
 
         {fee && (
           <tr>
-            <td>Fee (SOL)</td>
+            <td>Fee (TRZ)</td>
             <td className="text-lg-right">{lamportsToSolString(fee)}</td>
           </tr>
         )}
@@ -384,8 +384,8 @@ function AccountsCard({
           <thead>
             <tr>
               <th className="text-muted">Address</th>
-              <th className="text-muted">Change (SOL)</th>
-              <th className="text-muted">Post Balance (SOL)</th>
+              <th className="text-muted">Change (TRZ)</th>
+              <th className="text-muted">Post Balance (TRZ)</th>
               <th className="text-muted">Details</th>
             </tr>
           </thead>
@@ -416,7 +416,7 @@ function InstructionsSection({ signature }: SignatureProps) {
     (next, index) => {
       if ("parsed" in next) {
         switch (next.program) {
-          case "spl-token":
+          case "tpl-token":
             return (
               <TokenDetailsCard
                 key={index}
@@ -456,7 +456,7 @@ function InstructionsSection({ signature }: SignatureProps) {
                 index={index}
               />
             );
-          case "spl-memo":
+          case "tpl-memo":
             return (
               <MemoDetailsCard
                 key={index}

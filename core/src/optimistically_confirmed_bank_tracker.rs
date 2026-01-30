@@ -64,7 +64,7 @@ impl OptimisticallyConfirmedBankTracker {
         let exit_ = exit.clone();
         let mut pending_optimistically_confirmed_banks = HashSet::new();
         let thread_hdl = Builder::new()
-            .name("solana-optimistic-bank-tracker".to_string())
+            .name("trezoa-optimistic-bank-tracker".to_string())
             .spawn(move || loop {
                 if exit_.load(Ordering::Relaxed) {
                     break;

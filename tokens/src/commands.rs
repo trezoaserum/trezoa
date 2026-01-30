@@ -1,7 +1,7 @@
 use crate::{
     args::{BalancesArgs, DistributeTokensArgs, StakeArgs, TransactionLogArgs},
     db::{self, TransactionInfo},
-    spl_token::*,
+    tpl_token::*,
     token_display::Token,
 };
 use chrono::prelude::*;
@@ -95,7 +95,7 @@ pub enum Error {
     ClientError(#[from] ClientError),
     #[error("Missing lockup authority")]
     MissingLockupAuthority,
-    #[error("insufficient funds in {0:?}, requires {1} SOL")]
+    #[error("insufficient funds in {0:?}, requires {1} TRZ")]
     InsufficientFunds(FundingSources, f64),
     #[error("Program error")]
     ProgramError(#[from] ProgramError),
@@ -448,9 +448,9 @@ pub fn process_allocations(
 
     let starting_total_tokens = allocations.iter().map(|x| x.amount).sum();
     let starting_total_tokens = if let Some(spl_token_args) = &args.spl_token_args {
-        Token::spl_token(starting_total_tokens, spl_token_args.decimals)
+        Token::tpl_token(starting_total_tokens, spl_token_args.decimals)
     } else {
-        Token::sol(starting_total_tokens)
+        Token::trz(starting_total_tokens)
     };
     println!(
         "{} {}",
@@ -476,13 +476,13 @@ pub fn process_allocations(
     let (distributed_tokens, undistributed_tokens) =
         if let Some(spl_token_args) = &args.spl_token_args {
             (
-                Token::spl_token(distributed_tokens, spl_token_args.decimals),
-                Token::spl_token(undistributed_tokens, spl_token_args.decimals),
+                Token::tpl_token(distributed_tokens, spl_token_args.decimals),
+                Token::tpl_token(undistributed_tokens, spl_token_args.decimals),
             )
         } else {
             (
-                Token::sol(distributed_tokens),
-                Token::sol(undistributed_tokens),
+                Token::trz(distributed_tokens),
+                Token::trz(undistributed_tokens),
             )
         };
     println!("{} {}", style("Distributed:").bold(), distributed_tokens,);

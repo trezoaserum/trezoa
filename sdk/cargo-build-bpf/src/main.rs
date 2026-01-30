@@ -104,7 +104,7 @@ fn build_bpf_package(
         }
     };
 
-    let legacy_program_feature_present = package.name == "solana-sdk";
+    let legacy_program_feature_present = package.name == "trezoa-sdk";
     let root_package_dir = &package.manifest_path.parent().unwrap_or_else(|| {
         eprintln!(
             "Unable to get directory of {}",
@@ -202,7 +202,7 @@ fn build_bpf_package(
 
         println!();
         println!("To deploy this program:");
-        println!("  $ solana deploy {}", program_so.display());
+        println!("  $ trezoa deploy {}", program_so.display());
     } else if config.dump {
         println!("Note: --dump is only available for crates with a cdylib target");
     }
@@ -265,7 +265,7 @@ fn main() {
                 .value_name("PATH")
                 .takes_value(true)
                 .default_value(&default_bpf_sdk)
-                .help("Path to the Solana BPF SDK"),
+                .help("Path to the Trezoa BPF SDK"),
         )
         .arg(
             Arg::with_name("dump")

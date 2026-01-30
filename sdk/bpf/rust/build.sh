@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
 if [[ "$#" -ne 1 ]]; then
-    echo "Error: Must provide the full path to the project to build"
+    echo "Error: Must provide the full path to the trezoa to build"
     exit 1
 fi
 if [[ ! -f "$1/Cargo.toml" ]]; then
-      echo "Error: Cannot find project: $1"
+      echo "Error: Cannot find trezoa: $1"
     exit 1
 fi
 bpf_sdk=$(cd "$(dirname "$0")/.." && pwd)

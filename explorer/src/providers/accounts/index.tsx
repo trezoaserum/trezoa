@@ -1,5 +1,5 @@
 import React from "react";
-import { PublicKey, Connection, StakeActivationData } from "@solana/web3.js";
+import { PublicKey, Connection, StakeActivationData } from "@trezoa/web3.js";
 import { useCluster, Cluster } from "../cluster";
 import { HistoryProvider } from "./history";
 import { TokensProvider } from "./tokens";
@@ -27,7 +27,7 @@ export type StakeProgramData = {
 };
 
 export type TokenProgramData = {
-  program: "spl-token";
+  program: "tpl-token";
   parsed: TokenAccount;
 };
 
@@ -174,7 +174,7 @@ async function fetchAccountInfo(
               };
               break;
 
-            case "spl-token":
+            case "tpl-token":
               data = {
                 program: result.data.program,
                 parsed: coerce(info, TokenAccount),
@@ -242,7 +242,7 @@ export function useMintAccountInfo(
     try {
       const data = accountInfo?.data?.details?.data;
       if (!data) return;
-      if (data.program !== "spl-token" || data.parsed.type !== "mint") {
+      if (data.program !== "tpl-token" || data.parsed.type !== "mint") {
         return;
       }
 
@@ -262,7 +262,7 @@ export function useTokenAccountInfo(
   try {
     const data = accountInfo?.data?.details?.data;
     if (!data) return;
-    if (data.program !== "spl-token" || data.parsed.type !== "account") {
+    if (data.program !== "tpl-token" || data.parsed.type !== "account") {
       return;
     }
 

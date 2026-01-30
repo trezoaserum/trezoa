@@ -1,10 +1,10 @@
 [package]
-name = "solana-sdk-macro"
+name = "trezoa-sdk-macro"
 version = "1.5.0"
-description = "Solana SDK Macro"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
-homepage = "https://solana.com/"
+description = "Trezoa SDK Macro"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+homepage = "https://trezoa.com/"
 license = "Apache-2.0"
 edition = "2018"
 

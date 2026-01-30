@@ -1,21 +1,21 @@
 [package]
-name = "solana-version"
+name = "trezoa-version"
 version = "1.5.0"
-description = "Solana Version"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
+description = "Trezoa Version"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 edition = "2018"
 
 [dependencies]
 log = "0.4.8"
 serde = "1.0.112"
 serde_derive = "1.0.103"
-solana-frozen-abi = { path = "../frozen-abi", version = "1.5.0" }
-solana-frozen-abi-macro = { path = "../frozen-abi/macro", version = "1.5.0" }
-solana-logger = { path = "../logger", version = "1.5.0" }
-solana-sdk = { path = "../sdk", version = "1.5.0" }
+trezoa-frozen-abi = { path = "../frozen-abi", version = "1.5.0" }
+trezoa-frozen-abi-macro = { path = "../frozen-abi/macro", version = "1.5.0" }
+trezoa-logger = { path = "../logger", version = "1.5.0" }
+trezoa-sdk = { path = "../sdk", version = "1.5.0" }
 
 [lib]
 name = "solana_version"

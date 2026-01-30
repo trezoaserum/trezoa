@@ -1,5 +1,5 @@
 import React from "react";
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@trezoa/web3.js";
 import { FetchStatus } from "providers/cache";
 import {
   useFetchAccountInfo,
@@ -30,7 +30,7 @@ import { BlockhashesCard } from "components/account/BlockhashesCard";
 import { ConfigAccountSection } from "components/account/ConfigAccountSection";
 
 const TABS_LOOKUP: { [id: string]: Tab } = {
-  "spl-token:mint": {
+  "tpl-token:mint": {
     slug: "largest",
     title: "Distribution",
     path: "/largest",
@@ -58,7 +58,7 @@ const TABS_LOOKUP: { [id: string]: Tab } = {
 };
 
 const TOKEN_TABS_HIDDEN = [
-  "spl-token:mint",
+  "tpl-token:mint",
   "config",
   "vote",
   "sysvar",
@@ -175,7 +175,7 @@ function InfoSection({ account }: { account: Account }) {
         stakeAccountType={data.parsed.type}
       />
     );
-  } else if (data && data.program === "spl-token") {
+  } else if (data && data.program === "tpl-token") {
     return <TokenAccountSection account={account} tokenAccount={data.parsed} />;
   } else if (data && data.program === "nonce") {
     return <NonceAccountSection account={account} nonceAccount={data.parsed} />;

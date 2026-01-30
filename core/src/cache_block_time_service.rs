@@ -31,7 +31,7 @@ impl CacheBlockTimeService {
     ) -> Self {
         let exit = exit.clone();
         let thread_hdl = Builder::new()
-            .name("solana-cache-block-time".to_string())
+            .name("trezoa-cache-block-time".to_string())
             .spawn(move || loop {
                 if exit.load(Ordering::Relaxed) {
                     break;

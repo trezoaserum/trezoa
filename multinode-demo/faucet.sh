@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Starts an instance of solana-faucet
+# Starts an instance of trezoa-faucet
 #
 here=$(dirname "$0")
 

@@ -1,8 +1,8 @@
 ---
-title: Add Solana to Your Exchange
+title: Add Trezoa to Your Exchange
 ---
 
-This guide describes how to add Solana's native token SOL to your cryptocurrency
+This guide describes how to add Trezoa's native token TRZ to your cryptocurrency
 exchange.
 
 ## Node Setup
@@ -12,22 +12,22 @@ instances, upgrading to newer versions promptly, and keeping an eye on service
 operations with a bundled monitoring tool.
 
 This setup enables you:
-- to have a trusted gateway to the Solana mainnet-beta cluster to get data and
+- to have a trusted gateway to the Trezoa mainnet-beta cluster to get data and
   submit withdrawal transactions
 - to have full control over how much historical block data is retained
 - to maintain your service availability even if one node fails
 
-Solana nodes demand relatively high computing power to handle our fast blocks
+Trezoa nodes demand relatively high computing power to handle our fast blocks
 and high TPS.  For specific requirements, please see
 [hardware recommendations](../running-validator/validator-reqs.md).
 
 To run an api node:
 
-1. [Install the Solana command-line tool suite](../cli/install-solana-cli-tools.md)
+1. [Install the Trezoa command-line tool suite](../cli/install-trezoa-cli-tools.md)
 2. Start the validator with at least the following parameters:
 
 ```bash
-solana-validator \
+trezoa-validator \
   --ledger <LEDGER_PATH> \
   --entrypoint <CLUSTER_ENTRYPOINT> \
   --expected-genesis-hash <EXPECTED_GENESIS_HASH> \
@@ -42,17 +42,17 @@ solana-validator \
 Customize `--ledger` to your desired ledger storage location, and `--rpc-port` to the port you want to expose.
 
 The `--entrypoint` and `--expected-genesis-hash` parameters are all specific to the cluster you are joining.
-[Current parameters for Mainnet Beta](../clusters.md#example-solana-validator-command-line-2)
+[Current parameters for Mainnet Beta](../clusters.md#example-trezoa-validator-command-line-2)
 
 The `--limit-ledger-size` parameter allows you to specify how many ledger
 [shreds](../terminology.md#shred) your node retains on disk. If you do not
 include this parameter, the validator will keep the entire ledger until it runs
 out of disk space.  The default value attempts to keep the ledger disk usage
 under 500GB.  More or less disk usage may be requested by adding an argument to
-`--limit-ledger-size` if desired. Check `solana-validator --help` for the
+`--limit-ledger-size` if desired. Check `trezoa-validator --help` for the
 default limit value used by `--limit-ledger-size`.  More information about
 selecting a custom limit value is [available
-here](https://github.com/solana-labs/solana/blob/583cec922b6107e0f85c7e14cb5e642bc7dfb340/core/src/ledger_cleanup_service.rs#L15-L26).
+here](https://github.com/trezoa-team/trezoa/blob/583cec922b6107e0f85c7e14cb5e642bc7dfb340/core/src/ledger_cleanup_service.rs#L15-L26).
 
 Specifying one or more `--trusted-validator` parameters can protect you from booting from a malicious snapshot. [More on the value of booting with trusted validators](../running-validator/validator-start.md#trusted-validators)
 
@@ -64,17 +64,17 @@ Optional parameters to consider:
 ### Automatic Restarts and Monitoring
 
 We recommend configuring each of your nodes to restart automatically on exit, to
-ensure you miss as little data as possible. Running the solana software as a
+ensure you miss as little data as possible. Running the trezoa software as a
 systemd service is one great option.
 
 For monitoring, we provide
-[`solana-watchtower`](https://github.com/solana-labs/solana/blob/master/watchtower/README.md),
-which can monitor your validator and detect with the `solana-validator` process
+[`trezoa-watchtower`](https://github.com/trezoa-team/trezoa/blob/master/watchtower/README.md),
+which can monitor your validator and detect with the `trezoa-validator` process
 is unhealthy. It can directly be configured to alert you via Slack, Telegram,
-Discord, or Twillio. For details, run `solana-watchtower --help`.
+Discord, or Twillio. For details, run `trezoa-watchtower --help`.
 
 ```bash
-solana-watchtower --validator-identity <YOUR VALIDATOR IDENTITY>
+trezoa-watchtower --validator-identity <YOUR VALIDATOR IDENTITY>
 ```
 
 #### New Software Release Announcements
@@ -99,7 +99,7 @@ trusted validators. This snapshot reflects the current state of the chain, but
 does not contain the complete historical ledger. If one of your node exits and
 boots from a new snapshot, there may be a gap in the ledger on that node. In
 order to prevent this issue, add the `--no-snapshot-fetch` parameter to your
-`solana-validator` command to receive historical ledger data instead of a
+`trezoa-validator` command to receive historical ledger data instead of a
 snapshot.
 
 Do not pass the `--no-snapshot-fetch` parameter on your initial boot as it's not
@@ -115,9 +115,9 @@ continuity is crucial for you.
 ### Minimizing Validator Port Exposure
 
 The validator requires that various UDP and TCP ports be open for inbound
-traffic from all other Solana validators.   While this is the most efficient mode of
+traffic from all other Trezoa validators.   While this is the most efficient mode of
 operation, and is strongly recommended, it is possible to restrict the
-validator to only require inbound traffic from one other Solana validator.
+validator to only require inbound traffic from one other Trezoa validator.
 
 First add the `--restricted-repair-only-mode` argument.  This will cause the
 validator to operate in a restricted mode where it will not receive pushes from
@@ -144,15 +144,15 @@ validators and only on the *Gossip*, *Repair* and *ServeR* ports.
 
 ## Setting up Deposit Accounts
 
-Solana accounts do not require any on-chain initialization; once they contain
-some SOL, they exist. To set up a deposit account for your exchange, simply
-generate a Solana keypair using any of our [wallet tools](../wallet-guide/cli.md).
+Trezoa accounts do not require any on-chain initialization; once they contain
+some TRZ, they exist. To set up a deposit account for your exchange, simply
+generate a Trezoa keypair using any of our [wallet tools](../wallet-guide/cli.md).
 
 We recommend using a unique deposit account for each of your users.
 
-Solana accounts are charged [rent](developing/programming-model/accounts.md#rent) on creation and once per
+Trezoa accounts are charged [rent](developing/programming-model/accounts.md#rent) on creation and once per
 epoch, but they can be made rent-exempt if they contain 2-years worth of rent in
-SOL. In order to find the minimum rent-exempt balance for your deposit accounts,
+TRZ. In order to find the minimum rent-exempt balance for your deposit accounts,
 query the
 [`getMinimumBalanceForRentExemption` endpoint](developing/clients/jsonrpc-api.md#getminimumbalanceforrentexemption):
 
@@ -165,19 +165,19 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc": "2.0","id":1,"m
 ### Offline Accounts
 
 You may wish to keep the keys for one or more collection accounts offline for
-greater security. If so, you will need to move SOL to hot accounts using our
+greater security. If so, you will need to move TRZ to hot accounts using our
 [offline methods](../offline-signing.md).
 
 ## Listening for Deposits
 
-When a user wants to deposit SOL into your exchange, instruct them to send a
+When a user wants to deposit TRZ into your exchange, instruct them to send a
 transfer to the appropriate deposit address.
 
 ### Poll for Blocks
 
 The easiest way to track all the deposit accounts for your exchange is to poll
 for each confirmed block and inspect for addresses of interest, using the
-JSON-RPC service of your Solana api node.
+JSON-RPC service of your Trezoa api node.
 
 - To identify which blocks are available, send a [`getConfirmedBlocks` request](developing/clients/jsonrpc-api.md#getconfirmedblocks),
   passing the last block you have already processed as the start-slot parameter:
@@ -262,12 +262,12 @@ list the starting and ending balances of each account in
 [lamports](../terminology.md#lamport), indexed to the `accountKeys` list. For
 example, if the deposit address if interest is
 `47Sbuv6jL7CViK9F2NMW51aQGhfdpUu7WNvKyH645Rfi`, this transaction represents a
-transfer of 218099990000 - 207099990000 = 11000000000 lamports = 11 SOL
+transfer of 218099990000 - 207099990000 = 11000000000 lamports = 11 TRZ
 
 If you need more information about the transaction type or other specifics, you
 can request the block from RPC in binary format, and parse it using either our
-[Rust SDK](https://github.com/solana-labs/solana) or
-[Javascript SDK](https://github.com/solana-labs/solana-web3.js).
+[Rust SDK](https://github.com/trezoa-team/trezoa) or
+[Javascript SDK](https://github.com/trezoa-team/trezoa-web3.js).
 
 ### Address History
 
@@ -353,25 +353,25 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc": "2.0","id":1,"m
 
 ## Sending Withdrawals
 
-To accommodate a user's request to withdraw SOL, you must generate a Solana
+To accommodate a user's request to withdraw TRZ, you must generate a Trezoa
 transfer transaction, and send it to the api node to be forwarded to your
 cluster.
 
 ### Synchronous
 
-Sending a synchronous transfer to the Solana cluster allows you to easily ensure
+Sending a synchronous transfer to the Trezoa cluster allows you to easily ensure
 that a transfer is successful and finalized by the cluster.
 
-Solana's command-line tool offers a simple command, `solana transfer`, to
+Trezoa's command-line tool offers a simple command, `trezoa transfer`, to
 generate, submit, and confirm transfer transactions. By default, this method
 will wait and track progress on stderr until the transaction has been finalized
 by the cluster. If the transaction fails, it will report any transaction errors.
 
 ```bash
-solana transfer <USER_ADDRESS> <AMOUNT> --keypair <KEYPAIR> --url http://localhost:8899
+trezoa transfer <USER_ADDRESS> <AMOUNT> --keypair <KEYPAIR> --url http://localhost:8899
 ```
 
-The [Solana Javascript SDK](https://github.com/solana-labs/solana-web3.js)
+The [Trezoa Javascript SDK](https://github.com/trezoa-team/trezoa-web3.js)
 offers a similar approach for the JS ecosystem. Use the `SystemProgram` to build
 a transfer transaction, and submit it using the `sendAndConfirmTransaction`
 method.
@@ -393,14 +393,14 @@ First, get a recent blockhash using the [`getFees` endpoint](developing/clients/
 or the CLI command:
 
 ```bash
-solana fees --url http://localhost:8899
+trezoa fees --url http://localhost:8899
 ```
 
 In the command-line tool, pass the `--no-wait` argument to send a transfer
 asynchronously, and include your recent blockhash with the `--blockhash` argument:
 
 ```bash
-solana transfer <USER_ADDRESS> <AMOUNT> --no-wait --blockhash <RECENT_BLOCKHASH> --keypair <KEYPAIR> --url http://localhost:8899
+trezoa transfer <USER_ADDRESS> <AMOUNT> --no-wait --blockhash <RECENT_BLOCKHASH> --keypair <KEYPAIR> --url http://localhost:8899
 ```
 
 You can also build, sign, and serialize the transaction manually, and fire it off to
@@ -449,7 +449,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0", "id":1, "
 #### Blockhash Expiration
 
 When you request a recent blockhash for your withdrawal transaction using the
-[`getFees` endpoint](developing/clients/jsonrpc-api.md#getfees) or `solana fees`, the
+[`getFees` endpoint](developing/clients/jsonrpc-api.md#getfees) or `trezoa fees`, the
 response will include the `lastValidSlot`, the last slot in which the blockhash
 will be valid. You can check the cluster slot with a
 [`getSlot` query](developing/clients/jsonrpc-api.md#getslot); once the cluster slot is
@@ -467,7 +467,7 @@ As withdrawals are irreversible, it may be a good practice to validate a
 user-supplied account address before authorizing a withdrawal in order to
 prevent accidental loss of user funds.
 
-The address of a normal account in Solana is a Base58-encoded string of a
+The address of a normal account in Trezoa is a Base58-encoded string of a
 256-bit ed25519 public key. Not all bit patterns are valid public keys for the
 ed25519 curve, so it is possible to ensure user-supplied account addresses are
 at least correct ed25519 public keys.
@@ -530,82 +530,82 @@ public class PubkeyValidator
 }
 ```
 
-## Supporting the SPL Token Standard
+## Supporting the TPL Token Standard
 
-[SPL Token](https://spl.solana.com/token) is the standard for wrapped/synthetic
-token creation and exchange on the Solana blockchain.
+[TPL Token](https://tpl.trezoa.com/token) is the standard for wrapped/synthetic
+token creation and exchange on the Trezoa blockchain.
 
-The SPL Token workflow is similar to that of native SOL tokens, but there are a
+The TPL Token workflow is similar to that of native TRZ tokens, but there are a
 few differences which will be discussed in this section.
 
 ### Token Mints
 
-Each *type* of SPL Token is declared by creating a *mint* account.  This account
+Each *type* of TPL Token is declared by creating a *mint* account.  This account
 stores metadata describing token features like the supply, number of decimals, and
-various authorities with control over the mint.  Each SPL Token account references
-its associated mint and may only interact with SPL Tokens of that type.
+various authorities with control over the mint.  Each TPL Token account references
+its associated mint and may only interact with TPL Tokens of that type.
 
-### Installing the `spl-token` CLI Tool
+### Installing the `tpl-token` CLI Tool
 
-SPL Token accounts are queried and modified using the `spl-token` command line
+TPL Token accounts are queried and modified using the `tpl-token` command line
 utility. The examples provided in this section depend upon having it installed
 on the local system.
 
-`spl-token` is distributed from Rust [crates.io](https://crates.io/crates/spl-token)
+`tpl-token` is distributed from Rust [crates.io](https://crates.io/crates/tpl-token)
 via the Rust `cargo` command line utility. The latest version of `cargo` can be
 installed using a handy one-liner for your platform at [rustup.rs](https://rustup.rs).
-Once `cargo` is installed, `spl-token` can be obtained with the following command:
+Once `cargo` is installed, `tpl-token` can be obtained with the following command:
 
 ```
-cargo install spl-token-cli
+cargo install tpl-token-cli
 ```
 
 You can then check the installed version to verify
 
 ```
-spl-token --version
+tpl-token --version
 ```
 
 Which should result in something like
 
 ```text
-spl-token-cli 2.0.1
+tpl-token-cli 2.0.1
 ```
 
 ### Account Creation
 
-SPL Token accounts carry additional requirements that native System Program
+TPL Token accounts carry additional requirements that native System Program
 accounts do not:
 
-1. SPL Token accounts must be created before an amount of tokens can be
+1. TPL Token accounts must be created before an amount of tokens can be
 deposited.   Token accounts can be created explicitly with the
-`spl-token create-account` command, or implicitly by the
-`spl-token transfer --fund-recipient ...` command.
-1. SPL Token accounts must remain [rent-exempt](developing/programming-model/accounts.md#rent-exemption)
+`tpl-token create-account` command, or implicitly by the
+`tpl-token transfer --fund-recipient ...` command.
+1. TPL Token accounts must remain [rent-exempt](developing/programming-model/accounts.md#rent-exemption)
 for the duration of their existence and therefore require a small amount of
-native SOL tokens be deposited at account creation. For SPL Token v2 accounts,
-this amount is 0.00203928 SOL (2,039,280 lamports).
+native TRZ tokens be deposited at account creation. For TPL Token v2 accounts,
+this amount is 0.00203928 TRZ (2,039,280 lamports).
 
 #### Command Line
-To create an SPL Token account with the following properties:
+To create an TPL Token account with the following properties:
 1. Associated with the given mint
 1. Owned by the funding account's keypair
 
 ```
-spl-token create-account <TOKEN_MINT_ADDRESS>
+tpl-token create-account <TOKEN_MINT_ADDRESS>
 ```
 
 #### Example
 ```
-$ spl-token create-account AkUFCWTXb3w9nY2n6SFJvBV6VwvFUCe4KBMCcgLsa2ir
+$ tpl-token create-account AkUFCWTXb3w9nY2n6SFJvBV6VwvFUCe4KBMCcgLsa2ir
 Creating account 6VzWGL51jLebvnDifvcuEDec17sK6Wupi4gYhm5RzfkV
 Signature: 4JsqZEPra2eDTHtHpB4FMWSfk3UgcCVmkKkP7zESZeMrKmFFkDkNd91pKP3vPVVZZPiu5XxyJwS73Vi5WsZL88D7
 ```
 
-Or to create an SPL Token account with a specific keypair:
+Or to create an TPL Token account with a specific keypair:
 ```
-$ solana-keygen new -o token-account.json
-$ spl-token create-account AkUFCWTXb3w9nY2n6SFJvBV6VwvFUCe4KBMCcgLsa2ir token-account.json
+$ trezoa-keygen new -o token-account.json
+$ tpl-token create-account AkUFCWTXb3w9nY2n6SFJvBV6VwvFUCe4KBMCcgLsa2ir token-account.json
 Creating account 6VzWGL51jLebvnDifvcuEDec17sK6Wupi4gYhm5RzfkV
 Signature: 4JsqZEPra2eDTHtHpB4FMWSfk3UgcCVmkKkP7zESZeMrKmFFkDkNd91pKP3vPVVZZPiu5XxyJwS73Vi5WsZL88D7
 ```
@@ -614,12 +614,12 @@ Signature: 4JsqZEPra2eDTHtHpB4FMWSfk3UgcCVmkKkP7zESZeMrKmFFkDkNd91pKP3vPVVZZPiu5
 
 #### Command Line
 ```
-spl-token balance <TOKEN_ACCOUNT_ADDRESS>
+tpl-token balance <TOKEN_ACCOUNT_ADDRESS>
 ```
 
 #### Example
 ```
-$ solana balance 6VzWGL51jLebvnDifvcuEDec17sK6Wupi4gYhm5RzfkV
+$ trezoa balance 6VzWGL51jLebvnDifvcuEDec17sK6Wupi4gYhm5RzfkV
 0
 ```
 
@@ -635,12 +635,12 @@ provided.
 
 #### Command Line
 ```
-spl-token transfer <SENDER_ACCOUNT_ADDRESS> <AMOUNT> <RECIPIENT_WALLET_ADDRESS> --fund-recipient
+tpl-token transfer <SENDER_ACCOUNT_ADDRESS> <AMOUNT> <RECIPIENT_WALLET_ADDRESS> --fund-recipient
 ```
 
 #### Example
 ```
-$ spl-token transfer 6B199xxzw3PkAm25hGJpjj3Wj3WNYNHzDAnt1tEqg5BN 1 6VzWGL51jLebvnDifvcuEDec17sK6Wupi4gYhm5RzfkV
+$ tpl-token transfer 6B199xxzw3PkAm25hGJpjj3Wj3WNYNHzDAnt1tEqg5BN 1 6VzWGL51jLebvnDifvcuEDec17sK6Wupi4gYhm5RzfkV
 Transfer 1 tokens
   Sender: 6B199xxzw3PkAm25hGJpjj3Wj3WNYNHzDAnt1tEqg5BN
   Recipient: 6VzWGL51jLebvnDifvcuEDec17sK6Wupi4gYhm5RzfkV
@@ -655,19 +655,19 @@ keypairs.
 
 Monitoring for deposit transactions should follow the [block polling](#poll-for-blocks)
 method described above. Each new block should be scanned for successful transactions
-issuing SPL Token [Transfer](https://github.com/solana-labs/solana-program-library/blob/096d3d4da51a8f63db5160b126ebc56b26346fc8/token/program/src/instruction.rs#L92)
-or [Transfer2](https://github.com/solana-labs/solana-program-library/blob/096d3d4da51a8f63db5160b126ebc56b26346fc8/token/program/src/instruction.rs#L252)
+issuing TPL Token [Transfer](https://github.com/trezoa-team/trezoa-program-library/blob/096d3d4da51a8f63db5160b126ebc56b26346fc8/token/program/src/instruction.rs#L92)
+or [Transfer2](https://github.com/trezoa-team/trezoa-program-library/blob/096d3d4da51a8f63db5160b126ebc56b26346fc8/token/program/src/instruction.rs#L252)
 instructions referencing user accounts, then querying the
 [token account balance](developing/clients/jsonrpc-api.md#gettokenaccountbalance)
 updates.
 
-[Considerations](https://github.com/solana-labs/solana/issues/12318) are being
+[Considerations](https://github.com/trezoa-team/trezoa/issues/12318) are being
 made to exend the `preBalance` and `postBalance` transaction status metadata
-fields to include SPL Token balance transfers.
+fields to include TPL Token balance transfers.
 
 ### Withdrawing
 The withdrawal address a user provides should be the same address used for
-regular SOL withdrawal.
+regular TRZ withdrawal.
 
 Before executing a withdrawal [transfer](#token-transfers),
 the exchange should check the address as
@@ -676,29 +676,29 @@ the exchange should check the address as
 From the withdrawal address, the associated token account for the correct mint
 determined and the transfer issued to that account.  Note that it's possible
 that the associated token account does not yet exist, at which point the
-exchange should fund the account on behalf of the user.  For SPL Token v2
-accounts, funding the withdrawal account will require 0.00203928 SOL (2,039,280
+exchange should fund the account on behalf of the user.  For TPL Token v2
+accounts, funding the withdrawal account will require 0.00203928 TRZ (2,039,280
 lamports).
 
-Template `spl-token transfer` command for a withdrawal:
+Template `tpl-token transfer` command for a withdrawal:
 ```
-$ spl-token transfer --fund-recipient <exchange token account> <withdrawal amount> <withdrawal address>
+$ tpl-token transfer --fund-recipient <exchange token account> <withdrawal amount> <withdrawal address>
 ```
 
 ### Other Considerations
 
 #### Freeze Authority
-For regulatory compliance reasons, an SPL Token issuing entity may optionally
+For regulatory compliance reasons, an TPL Token issuing entity may optionally
 choose to hold "Freeze Authority" over all accounts created in association with
- its mint.  This allows them to [freeze](https://spl.solana.com/token#freezing-accounts)
+ its mint.  This allows them to [freeze](https://tpl.trezoa.com/token#freezing-accounts)
 the assets in a given account at will, rendering the account unusable until thawed.
 If this feature is in use, the freeze authority's pubkey will be registered in
-the SPL Token's mint account.
+the TPL Token's mint account.
 
 ## Testing the Integration
 
-Be sure to test your complete workflow on Solana devnet and testnet
+Be sure to test your complete workflow on Trezoa devnet and testnet
 [clusters](../clusters.md) before moving to production on mainnet-beta. Devnet
 is the most open and flexible, and ideal for initial development, while testnet
 offers more realistic cluster configuration. Both devnet and testnet support a faucet,
-run `solana airdrop 10` to obtain some devnet or testnet SOL for developement and testing.
+run `trezoa airdrop 10` to obtain some devnet or testnet TRZ for developement and testing.

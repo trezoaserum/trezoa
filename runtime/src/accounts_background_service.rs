@@ -124,7 +124,7 @@ impl AccountsBackgroundService {
         let mut consumed_budget = 0;
         let mut last_cleaned_block_height = 0;
         let t_background = Builder::new()
-            .name("solana-accounts-background".to_string())
+            .name("trezoa-accounts-background".to_string())
             .spawn(move || loop {
                 if exit.load(Ordering::Relaxed) {
                     break;

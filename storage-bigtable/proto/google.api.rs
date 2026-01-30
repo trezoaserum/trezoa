@@ -408,9 +408,9 @@ pub enum FieldBehavior {
 ///       option (google.api.resource) = {
 ///         type: "pubsub.googleapis.com/Topic"
 ///         name_descriptor: {
-///           pattern: "projects/{project}/topics/{topic}"
-///           parent_type: "cloudresourcemanager.googleapis.com/Project"
-///           parent_name_extractor: "projects/{project}"
+///           pattern: "projects/{trezoa}/topics/{topic}"
+///           parent_type: "cloudresourcemanager.googleapis.com/Trezoa"
+///           parent_name_extractor: "projects/{trezoa}"
 ///         }
 ///       };
 ///     }
@@ -420,9 +420,9 @@ pub enum FieldBehavior {
 ///     resources:
 ///     - type: "pubsub.googleapis.com/Topic"
 ///       name_descriptor:
-///         - pattern: "projects/{project}/topics/{topic}"
-///           parent_type: "cloudresourcemanager.googleapis.com/Project"
-///           parent_name_extractor: "projects/{project}"
+///         - pattern: "projects/{trezoa}/topics/{topic}"
+///           parent_type: "cloudresourcemanager.googleapis.com/Trezoa"
+///           parent_name_extractor: "projects/{trezoa}"
 ///
 /// Sometimes, resources have multiple patterns, typically because they can
 /// live under multiple parents.
@@ -433,9 +433,9 @@ pub enum FieldBehavior {
 ///       option (google.api.resource) = {
 ///         type: "logging.googleapis.com/LogEntry"
 ///         name_descriptor: {
-///           pattern: "projects/{project}/logs/{log}"
-///           parent_type: "cloudresourcemanager.googleapis.com/Project"
-///           parent_name_extractor: "projects/{project}"
+///           pattern: "projects/{trezoa}/logs/{log}"
+///           parent_type: "cloudresourcemanager.googleapis.com/Trezoa"
+///           parent_name_extractor: "projects/{trezoa}"
 ///         }
 ///         name_descriptor: {
 ///           pattern: "folders/{folder}/logs/{log}"
@@ -460,9 +460,9 @@ pub enum FieldBehavior {
 ///     resources:
 ///     - type: 'logging.googleapis.com/LogEntry'
 ///       name_descriptor:
-///         - pattern: "projects/{project}/logs/{log}"
-///           parent_type: "cloudresourcemanager.googleapis.com/Project"
-///           parent_name_extractor: "projects/{project}"
+///         - pattern: "projects/{trezoa}/logs/{log}"
+///           parent_type: "cloudresourcemanager.googleapis.com/Trezoa"
+///           parent_name_extractor: "projects/{trezoa}"
 ///         - pattern: "folders/{folder}/logs/{log}"
 ///           parent_type: "cloudresourcemanager.googleapis.com/Folder"
 ///           parent_name_extractor: "folders/{folder}"
@@ -483,7 +483,7 @@ pub enum FieldBehavior {
 ///         type: "library.googleapis.com/Shelf"
 ///         name_descriptor: {
 ///           pattern: "shelves/{shelf}"
-///           parent_type: "cloudresourcemanager.googleapis.com/Project"
+///           parent_type: "cloudresourcemanager.googleapis.com/Trezoa"
 ///         }
 ///         name_descriptor: {
 ///           pattern: "shelves/{shelf}"
@@ -498,7 +498,7 @@ pub enum FieldBehavior {
 ///     - type: 'library.googleapis.com/Shelf'
 ///       name_descriptor:
 ///         - pattern: "shelves/{shelf}"
-///           parent_type: "cloudresourcemanager.googleapis.com/Project"
+///           parent_type: "cloudresourcemanager.googleapis.com/Trezoa"
 ///         - pattern: "shelves/{shelf}"
 ///           parent_type: "cloudresourcemanager.googleapis.com/Folder"
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -527,12 +527,12 @@ pub struct ResourceDescriptor {
     ///
     /// Examples:
     ///
-    ///     - "projects/{project}/topics/{topic}"
-    ///     - "projects/{project}/knowledgeBases/{knowledge_base}"
+    ///     - "projects/{trezoa}/topics/{topic}"
+    ///     - "projects/{trezoa}/knowledgeBases/{knowledge_base}"
     ///
     /// The components in braces correspond to the IDs for each resource in the
     /// hierarchy. It is expected that, if multiple patterns are provided,
-    /// the same component name (e.g. "project") refers to IDs of the same
+    /// the same component name (e.g. "trezoa") refers to IDs of the same
     /// type of resource.
     #[prost(string, repeated, tag = "2")]
     pub pattern: ::std::vec::Vec<std::string::String>,
@@ -545,20 +545,20 @@ pub struct ResourceDescriptor {
     /// Example:
     ///
     ///     // The InspectTemplate message originally only supported resource
-    ///     // names with organization, and project was added later.
+    ///     // names with organization, and trezoa was added later.
     ///     message InspectTemplate {
     ///       option (google.api.resource) = {
     ///         type: "dlp.googleapis.com/InspectTemplate"
     ///         pattern:
     ///         "organizations/{organization}/inspectTemplates/{inspect_template}"
-    ///         pattern: "projects/{project}/inspectTemplates/{inspect_template}"
+    ///         pattern: "projects/{trezoa}/inspectTemplates/{inspect_template}"
     ///         history: ORIGINALLY_SINGLE_PATTERN
     ///       };
     ///     }
     #[prost(enumeration = "resource_descriptor::History", tag = "4")]
     pub history: i32,
     /// The plural name used in the resource name and permission names, such as
-    /// 'projects' for the resource name of 'projects/{project}' and the permission
+    /// 'projects' for the resource name of 'projects/{trezoa}' and the permission
     /// name of 'cloudresourcemanager.googleapis.com/projects.get'. It is the same
     /// concept of the `plural` field in k8s CRD spec
     /// https://kubernetes.io/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/
@@ -569,7 +569,7 @@ pub struct ResourceDescriptor {
     pub plural: std::string::String,
     /// The same concept of the `singular` field in k8s CRD spec
     /// https://kubernetes.io/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/
-    /// Such as "project" for the `resourcemanager.googleapis.com/Project` type.
+    /// Such as "trezoa" for the `resourcemanager.googleapis.com/Trezoa` type.
     #[prost(string, tag = "6")]
     pub singular: std::string::String,
 }

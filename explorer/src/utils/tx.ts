@@ -12,7 +12,7 @@ import {
   ParsedTransaction,
   TransactionInstruction,
   Transaction,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import { TokenRegistry } from "tokenRegistry";
 import { Cluster } from "providers/cluster";
 import { SerumMarketRegistry } from "serumMarketRegistry";
@@ -20,7 +20,7 @@ import { SerumMarketRegistry } from "serumMarketRegistry";
 export type ProgramName = typeof PROGRAM_IDS[keyof typeof PROGRAM_IDS];
 
 export const PROGRAM_IDS = {
-  BrEAK7zGZ6dM71zUDACDqJnekihmwF15noTddWTsknjC: "Break Solana Program",
+  BrEAK7zGZ6dM71zUDACDqJnekihmwF15noTddWTsknjC: "Break Trezoa Program",
   Budget1111111111111111111111111111111111111: "Budget Program",
   Config1111111111111111111111111111111111111: "Config Program",
   Exchange11111111111111111111111111111111111: "Exchange Program",
@@ -29,9 +29,9 @@ export const PROGRAM_IDS = {
   [SystemProgram.programId.toBase58()]: "System Program",
   Vest111111111111111111111111111111111111111: "Vest Program",
   [VOTE_PROGRAM_ID.toBase58()]: "Vote Program",
-  TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA: "SPL Token Program",
+  TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA: "TPL Token Program",
   ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL:
-    "SPL Associated Token Account Program",
+    "TPL Associated Token Account Program",
   Memo1UhkJRfHyvLMcVucJwxXeuD728EqVDDwQDxFMNo: "Memo Program",
 } as const;
 

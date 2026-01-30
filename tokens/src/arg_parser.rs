@@ -39,11 +39,11 @@ where
                 .global(true)
                 .takes_value(true)
                 .value_name("URL")
-                .help("RPC entrypoint address. i.e. http://devnet.solana.com"),
+                .help("RPC entrypoint address. i.e. http://devnet.trezoa.com"),
         )
         .subcommand(
             SubCommand::with_name("distribute-tokens")
-                .about("Distribute SOL")
+                .about("Distribute TRZ")
                 .arg(
                     Arg::with_name("db_path")
                         .long("db-path")
@@ -70,7 +70,7 @@ where
                         .takes_value(true)
                         .value_name("AMOUNT")
                         .validator(is_amount)
-                        .help("The amount to send to each recipient, in SOL"),
+                        .help("The amount to send to each recipient, in TRZ"),
                 )
                 .arg(
                     Arg::with_name("dry_run")
@@ -161,10 +161,10 @@ where
                 .arg(
                     Arg::with_name("unlocked_sol")
                         .default_value("1.0")
-                        .long("unlocked-sol")
+                        .long("unlocked-trz")
                         .takes_value(true)
                         .value_name("SOL_AMOUNT")
-                        .help("Amount of SOL to put in system account to pay for fees"),
+                        .help("Amount of TRZ to put in system account to pay for fees"),
                 )
                 .arg(
                     Arg::with_name("stake_authority")
@@ -203,8 +203,8 @@ where
                 ),
         )
         .subcommand(
-            SubCommand::with_name("distribute-spl-tokens")
-                .about("Distribute SPL tokens")
+            SubCommand::with_name("distribute-tpl-tokens")
+                .about("Distribute TPL tokens")
                 .arg(
                     Arg::with_name("db_path")
                         .long("db-path")
@@ -236,7 +236,7 @@ where
                         .takes_value(true)
                         .value_name("AMOUNT")
                         .validator(is_amount)
-                        .help("The amount of SPL tokens to send to each recipient"),
+                        .help("The amount of TPL tokens to send to each recipient"),
                 )
                 .arg(
                     Arg::with_name("output_path")
@@ -253,7 +253,7 @@ where
                         .takes_value(true)
                         .value_name("TOKEN_ACCOUNT_ADDRESS")
                         .validator(is_valid_pubkey)
-                        .help("SPL token account to send from"),
+                        .help("TPL token account to send from"),
                 )
                 .arg(
                     Arg::with_name("token_owner")
@@ -262,7 +262,7 @@ where
                         .takes_value(true)
                         .value_name("TOKEN_ACCOUNT_OWNER_KEYPAIR")
                         .validator(is_valid_signer)
-                        .help("SPL token account owner"),
+                        .help("TPL token account owner"),
                 )
                 .arg(
                     Arg::with_name("fee_payer")
@@ -287,8 +287,8 @@ where
                 ),
         )
         .subcommand(
-            SubCommand::with_name("spl-token-balances")
-                .about("Balance of SPL token associated accounts")
+            SubCommand::with_name("tpl-token-balances")
+                .about("Balance of TPL token associated accounts")
                 .arg(
                     Arg::with_name("input_csv")
                         .long("input-csv")
@@ -304,7 +304,7 @@ where
                         .takes_value(true)
                         .value_name("MINT_ADDRESS")
                         .validator(is_valid_pubkey)
-                        .help("SPL token mint of distribution"),
+                        .help("TPL token mint of distribution"),
                 ),
         )
         .subcommand(
@@ -524,11 +524,11 @@ where
         ("distribute-stake", Some(matches)) => {
             Command::DistributeTokens(parse_distribute_stake_args(matches)?)
         }
-        ("distribute-spl-tokens", Some(matches)) => {
+        ("distribute-tpl-tokens", Some(matches)) => {
             Command::DistributeTokens(parse_distribute_spl_tokens_args(matches)?)
         }
         ("balances", Some(matches)) => Command::Balances(parse_balances_args(matches)?),
-        ("spl-token-balances", Some(matches)) => Command::Balances(parse_balances_args(matches)?),
+        ("tpl-token-balances", Some(matches)) => Command::Balances(parse_balances_args(matches)?),
         ("transaction-log", Some(matches)) => {
             Command::TransactionLog(parse_transaction_log_args(matches))
         }

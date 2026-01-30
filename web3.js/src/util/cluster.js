@@ -5,14 +5,14 @@
  */
 const endpoint = {
   http: {
-    devnet: 'http://devnet.solana.com',
-    testnet: 'http://testnet.solana.com',
-    'mainnet-beta': 'http://api.mainnet-beta.solana.com',
+    devnet: 'http://devnet.trezoa.com',
+    testnet: 'http://testnet.trezoa.com',
+    'mainnet-beta': 'http://api.mainnet-beta.trezoa.com',
   },
   https: {
-    devnet: 'https://devnet.solana.com',
-    testnet: 'https://testnet.solana.com',
-    'mainnet-beta': 'https://api.mainnet-beta.solana.com',
+    devnet: 'https://devnet.trezoa.com',
+    testnet: 'https://testnet.trezoa.com',
+    'mainnet-beta': 'https://api.mainnet-beta.trezoa.com',
   },
 };
 

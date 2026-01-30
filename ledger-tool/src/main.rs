@@ -80,7 +80,7 @@ fn output_slot_rewards(
                     println!("  Rewards:");
                     for reward in rewards {
                         println!(
-                            "    Account {}: {}{} SOL",
+                            "    Account {}: {}{} TRZ",
                             reward.pubkey,
                             if reward.lamports < 0 { '-' } else { ' ' },
                             lamports_to_sol(reward.lamports.abs().try_into().unwrap())
@@ -379,7 +379,7 @@ fn graph_forks(bank_forks: &BankForks, include_all_votes: bool) -> String {
                         slot_stake_and_vote_count.get(&bank.slot())
                     {
                         format!(
-                            "\nvotes: {}, stake: {:.1} SOL ({:.1}%)",
+                            "\nvotes: {}, stake: {:.1} TRZ ({:.1}%)",
                             votes,
                             lamports_to_sol(*stake),
                             *stake as f64 / *total_stake as f64 * 100.,
@@ -440,7 +440,7 @@ fn graph_forks(bank_forks: &BankForks, include_all_votes: bool) -> String {
         });
 
         dot.push(format!(
-            r#"  "last vote {}"[shape=box,label="Latest validator vote: {}\nstake: {} SOL\nroot slot: {}\nvote history:\n{}"];"#,
+            r#"  "last vote {}"[shape=box,label="Latest validator vote: {}\nstake: {} TRZ\nroot slot: {}\nvote history:\n{}"];"#,
             node_pubkey,
             node_pubkey,
             lamports_to_sol(*stake),
@@ -474,7 +474,7 @@ fn graph_forks(bank_forks: &BankForks, include_all_votes: bool) -> String {
     // Annotate the final "..." node with absent vote and stake information
     if absent_votes > 0 {
         dot.push(format!(
-            r#"    "..."[label="...\nvotes: {}, stake: {:.1} SOL {:.1}%"];"#,
+            r#"    "..."[label="...\nvotes: {}, stake: {:.1} TRZ {:.1}%"];"#,
             absent_votes,
             lamports_to_sol(absent_stake),
             absent_stake as f64 / lowest_total_stake as f64 * 100.,
@@ -731,7 +731,7 @@ fn main() {
     }
 
     const DEFAULT_ROOT_COUNT: &str = "1";
-    solana_logger::setup_with_default("solana=info");
+    solana_logger::setup_with_default("trezoa=info");
 
     let starting_slot_arg = Arg::with_name("starting_slot")
         .long("starting-slot")
@@ -1372,7 +1372,7 @@ fn main() {
 
             if let Some(hashes_per_tick) = arg_matches.value_of("hashes_per_tick") {
                 genesis_config.poh_config.hashes_per_tick = match hashes_per_tick {
-                    // Note: Unlike `solana-genesis`, "auto" is not supported here.
+                    // Note: Unlike `trezoa-genesis`, "auto" is not supported here.
                     "sleep" => None,
                     _ => Some(value_t_or_exit!(arg_matches, "hashes_per_tick", u64)),
                 }
@@ -1723,7 +1723,7 @@ fn main() {
 
                         if let Some(hashes_per_tick) = hashes_per_tick {
                             child_bank.set_hashes_per_tick(match hashes_per_tick {
-                                // Note: Unlike `solana-genesis`, "auto" is not supported here.
+                                // Note: Unlike `trezoa-genesis`, "auto" is not supported here.
                                 "sleep" => None,
                                 _ => Some(value_t_or_exit!(arg_matches, "hashes_per_tick", u64)),
                             });
@@ -1954,7 +1954,7 @@ fn main() {
                     for (pubkey, (account, slot)) in accounts.into_iter() {
                         let data_len = account.data.len();
                         println!("{}:", pubkey);
-                        println!("  - balance: {} SOL", lamports_to_sol(account.lamports));
+                        println!("  - balance: {} TRZ", lamports_to_sol(account.lamports));
                         println!("  - owner: '{}'", account.owner);
                         println!("  - executable: {}", account.executable);
                         println!("  - slot: {}", slot);

@@ -1,6 +1,6 @@
 // @flow
 import bs58 from 'bs58';
-import {Token, u64} from '@solana/spl-token';
+import {Token, u64} from '@trezoa/tpl-token';
 
 import {
   Account,
@@ -1204,7 +1204,7 @@ test('get block time', async () => {
 
   const blockTime = await connection.getBlockTime(1);
   if (blockTime === null) {
-    // TODO: enable after https://github.com/solana-labs/solana/issues/11849 fixed
+    // TODO: enable after https://github.com/trezoa-team/trezoa/issues/11849 fixed
     // expect(blockTime).not.toBeNull();
   } else {
     expect(blockTime).toBeGreaterThan(0);
@@ -1446,7 +1446,7 @@ describe('token methods', () => {
     expect(signatures[0]).toEqual(testSignature);
     const ix = message.instructions[0];
     if (ix.parsed) {
-      expect(ix.program).toEqual('spl-token');
+      expect(ix.program).toEqual('tpl-token');
       expect(ix.programId.equals(TOKEN_PROGRAM_ID)).toBe(true);
     } else {
       expect('parsed' in ix).toBe(true);
@@ -1482,7 +1482,7 @@ describe('token methods', () => {
       if (data instanceof Buffer) {
         expect(data instanceof Buffer).toBe(false);
       } else {
-        expect(data.program).toEqual('spl-token');
+        expect(data.program).toEqual('tpl-token');
         expect(data.parsed).toBeTruthy();
       }
     }
@@ -1499,7 +1499,7 @@ describe('token methods', () => {
         expect(data instanceof Buffer).toBe(false);
       } else {
         expect(data.parsed).toBeTruthy();
-        expect(data.program).toEqual('spl-token');
+        expect(data.program).toEqual('tpl-token');
       }
     });
   });
@@ -1517,7 +1517,7 @@ describe('token methods', () => {
         expect(data instanceof Buffer).toBe(false);
       } else {
         expect(data.parsed).toBeTruthy();
-        expect(data.program).toEqual('spl-token');
+        expect(data.program).toEqual('tpl-token');
       }
     });
   });
@@ -1715,12 +1715,12 @@ test('getVersion', async () => {
     },
     {
       error: null,
-      result: {'solana-core': '0.20.4'},
+      result: {'trezoa-core': '0.20.4'},
     },
   ]);
 
   const version = await connection.getVersion();
-  expect(version['solana-core']).toBeTruthy();
+  expect(version['trezoa-core']).toBeTruthy();
 });
 
 test('request airdrop', async () => {
@@ -2583,7 +2583,7 @@ test('https request', async () => {
     return;
   }
 
-  const connection = new Connection('https://devnet.solana.com');
+  const connection = new Connection('https://devnet.trezoa.com');
   const version = await connection.getVersion();
-  expect(version['solana-core']).toBeTruthy();
+  expect(version['trezoa-core']).toBeTruthy();
 });

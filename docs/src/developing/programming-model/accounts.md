@@ -18,7 +18,7 @@ and collects rent. Any account that drops to zero lamports is purged.  Accounts
 can also be marked [rent-exempt](#rent-exemption) if they contain a sufficnet
 number of lamports.
 
-In the same way that a Linux user uses a path to look up a file, a Solana client
+In the same way that a Linux user uses a path to look up a file, a Trezoa client
 uses an _address_ to look up an account. The address is a 256-bit public key.
 
 ## Signers
@@ -86,7 +86,7 @@ data and credit the account.
 
 ## Rent
 
-Keeping accounts alive on Solana incurs a storage cost called _rent_ because the
+Keeping accounts alive on Trezoa incurs a storage cost called _rent_ because the
 cluster must actively maintain the data to process any future transactions on
 it. This is different from Bitcoin and Ethereum, where storing accounts doesn't
 incur any costs.
@@ -118,11 +118,11 @@ on the testnet and mainnet-beta clusters. An [epoch](terminology.md#epoch) is
 targeted to be 2 days (For devnet, the rent fee is 0.3608183131797095 lamports
 per byte-epoch with its 54m36s-long epoch).
 
-This value is calculated to target 0.01 SOL per mebibyte-day (exactly matching
-to 3.56 SOL per mebibyte-year):
+This value is calculated to target 0.01 TRZ per mebibyte-day (exactly matching
+to 3.56 TRZ per mebibyte-year):
 
 ```text
-Rent fee: 19.055441478439427 = 10_000_000 (0.01 SOL) * 365(approx. day in a year) / (1024 * 1024)(1 MiB) / (365.25/2)(epochs in 1 year)
+Rent fee: 19.055441478439427 = 10_000_000 (0.01 TRZ) * 365(approx. day in a year) / (1024 * 1024)(1 MiB) / (365.25/2)(epochs in 1 year)
 ```
 
 And rent calculation is done with the `f64` precision and the final result is
@@ -168,7 +168,7 @@ minimum balance for a particular account size. The following calculation is
 illustrative only.
 
 For example, a program executable with the size of 15,000 bytes requires a
-balance of 105,290,880 lamports (=~ 0.105 SOL) to be rent-exempt:
+balance of 105,290,880 lamports (=~ 0.105 TRZ) to be rent-exempt:
 
 ```text
 105,290,880 = 19.055441478439427 (fee rate) * (128 + 15_000)(account size including metadata) * ((365.25/2) * 2)(epochs in 2 years)

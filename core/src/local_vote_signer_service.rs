@@ -24,7 +24,7 @@ impl LocalVoteSignerService {
         let exit = Arc::new(AtomicBool::new(false));
         let thread_exit = exit.clone();
         let thread = Builder::new()
-            .name("solana-vote-signer".to_string())
+            .name("trezoa-vote-signer".to_string())
             .spawn(move || {
                 let service = VoteSignerRpcService::new(addr, &thread_exit);
                 service.join().unwrap();

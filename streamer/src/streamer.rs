@@ -90,7 +90,7 @@ pub fn receiver(
     }
     let exit = exit.clone();
     Builder::new()
-        .name("solana-receiver".to_string())
+        .name("trezoa-receiver".to_string())
         .spawn(move || {
             thread_mem_usage::datapoint(name);
             let _ = recv_loop(&sock, exit, &packet_sender, &recycler.clone(), name);
@@ -126,7 +126,7 @@ pub fn recv_batch(recvr: &PacketReceiver, max_batch: usize) -> Result<(Vec<Packe
 
 pub fn responder(name: &'static str, sock: Arc<UdpSocket>, r: PacketReceiver) -> JoinHandle<()> {
     Builder::new()
-        .name(format!("solana-responder-{}", name))
+        .name(format!("trezoa-responder-{}", name))
         .spawn(move || {
             let mut errors = 0;
             let mut last_error = None;

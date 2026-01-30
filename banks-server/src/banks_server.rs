@@ -83,7 +83,7 @@ impl BanksServer {
             BlockCommitmentCache::new_for_tests_with_slots(slot, slot),
         ));
         Builder::new()
-            .name("solana-bank-forks-client".to_string())
+            .name("trezoa-bank-forks-client".to_string())
             .spawn(move || Self::run(&bank, transaction_receiver))
             .unwrap();
         Self::new(bank_forks, block_commitment_cache, transaction_sender)

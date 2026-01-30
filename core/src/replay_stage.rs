@@ -251,7 +251,7 @@ impl ReplayStage {
 
         #[allow(clippy::cognitive_complexity)]
         let t_replay = Builder::new()
-            .name("solana-replay-stage".to_string())
+            .name("trezoa-replay-stage".to_string())
             .spawn(move || {
                 let mut all_pubkeys = PubkeyReferences::default();
                 let verify_recyclers = VerifyRecyclers::default();
@@ -274,7 +274,7 @@ impl ReplayStage {
                 loop {
                     let allocated = thread_mem_usage::Allocatedp::default();
 
-                    thread_mem_usage::datapoint("solana-replay-stage");
+                    thread_mem_usage::datapoint("trezoa-replay-stage");
                     // Stop getting entries if we get exit signal
                     if exit.load(Ordering::Relaxed) {
                         break;

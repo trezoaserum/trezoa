@@ -242,7 +242,7 @@ type VoteAccountStatus = {
 
 /**
  * Network Inflation
- * (see https://docs.solana.com/implemented-proposals/ed_overview)
+ * (see https://docs.trezoa.com/implemented-proposals/ed_overview)
  *
  * @typedef {Object} InflationGovernor
  * @property {number} foundation
@@ -295,7 +295,7 @@ const GetEpochInfoResult = struct({
 
 /**
  * Epoch schedule
- * (see https://docs.solana.com/terminology#epoch)
+ * (see https://docs.trezoa.com/terminology#epoch)
  *
  * @typedef {Object} EpochSchedule
  * @property {number} slotsPerEpoch The maximum number of slots in each epoch
@@ -322,7 +322,7 @@ const GetEpochScheduleResult = struct({
 
 /**
  * Leader schedule
- * (see https://docs.solana.com/terminology#leader-schedule)
+ * (see https://docs.trezoa.com/terminology#leader-schedule)
  *
  * @typedef {Object} LeaderSchedule
  */
@@ -349,10 +349,10 @@ const SignatureStatusResult = struct({err: TransactionErrorResult});
  * Version info for a node
  *
  * @typedef {Object} Version
- * @property {string} solana-core Version of solana-core
+ * @property {string} trezoa-core Version of trezoa-core
  */
 const Version = struct.pick({
-  'solana-core': 'string',
+  'trezoa-core': 'string',
   'feature-set': 'number?',
 });
 
@@ -1596,7 +1596,7 @@ export class Connection {
     url.host = '';
     // Only shift the port by +1 as a convention for ws(s) only if given endpoint
     // is explictly specifying the endpoint port (HTTP-based RPC), assuming
-    // we're directly trying to connect to solana-validator's ws listening port.
+    // we're directly trying to connect to trezoa-validator's ws listening port.
     // When the endpoint omits the port, we're connecting to the protocol
     // default ports: http(80) or https(443) and it's assumed we're behind a reverse
     // proxy which manages WebSocket upgrade and backend port redirection.
@@ -2227,7 +2227,7 @@ export class Connection {
       throw new Error(
         `Transaction was not confirmed in ${duration.toFixed(
           2,
-        )} seconds. It is unknown if it succeeded or failed. Check signature ${signature} using the Solana Explorer or CLI tools.`,
+        )} seconds. It is unknown if it succeeded or failed. Check signature ${signature} using the Trezoa Explorer or CLI tools.`,
       );
     }
 

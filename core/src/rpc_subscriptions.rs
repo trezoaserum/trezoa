@@ -467,13 +467,13 @@ impl RpcSubscriptions {
 
         let notifier_runtime = RuntimeBuilder::new()
             .core_threads(1)
-            .name_prefix("solana-rpc-notifier-")
+            .name_prefix("trezoa-rpc-notifier-")
             .build()
             .unwrap();
 
         let notifier = RpcNotifier(notifier_runtime.executor());
         let t_cleanup = Builder::new()
-            .name("solana-rpc-notifications".to_string())
+            .name("trezoa-rpc-notifications".to_string())
             .spawn(move || {
                 Self::process_notifications(
                     exit_clone,

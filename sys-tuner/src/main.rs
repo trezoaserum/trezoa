@@ -38,10 +38,10 @@ fn tune_poh_service_priority(uid: u32) {
     use std::process::Command;
     use std::str::from_utf8;
 
-    if let Some(pid) = find_pid("solana-validato", "/proc", uid, |dir| {
+    if let Some(pid) = find_pid("trezoa-validato", "/proc", uid, |dir| {
         let mut path = dir.path();
         path.push("task");
-        find_pid("solana-poh-serv", path, uid, |dir1| {
+        find_pid("trezoa-poh-serv", path, uid, |dir1| {
             if let Ok(pid) = dir1.file_name().into_string() {
                 pid.parse::<u64>().ok()
             } else {
@@ -134,7 +134,7 @@ fn main() {
     // set socket permission
     if let Some(user) = users::get_user_by_name(&user) {
         peer_uid = user.uid();
-        info!("UID for solana is {}", peer_uid);
+        info!("UID for trezoa is {}", peer_uid);
         nix::unistd::chown(
             solana_sys_tuner::SOLANA_SYS_TUNER_PATH,
             Some(nix::unistd::Uid::from_raw(peer_uid)),

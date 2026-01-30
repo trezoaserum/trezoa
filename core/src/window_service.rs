@@ -375,10 +375,10 @@ impl WindowService {
         let exit = exit.clone();
         let blockstore = blockstore.clone();
         let handle_error = || {
-            inc_new_counter_error!("solana-check-duplicate-error", 1, 1);
+            inc_new_counter_error!("trezoa-check-duplicate-error", 1, 1);
         };
         Builder::new()
-            .name("solana-check-duplicate".to_string())
+            .name("trezoa-check-duplicate".to_string())
             .spawn(move || loop {
                 if exit.load(Ordering::Relaxed) {
                     break;
@@ -407,11 +407,11 @@ impl WindowService {
         let leader_schedule_cache = leader_schedule_cache.clone();
         let mut handle_timeout = || {};
         let handle_error = || {
-            inc_new_counter_error!("solana-window-insert-error", 1, 1);
+            inc_new_counter_error!("trezoa-window-insert-error", 1, 1);
         };
 
         Builder::new()
-            .name("solana-window-insert".to_string())
+            .name("trezoa-window-insert".to_string())
             .spawn(move || {
                 let handle_duplicate = |shred| {
                     let _ = duplicate_sender.send(shred);
@@ -465,7 +465,7 @@ impl WindowService {
         let exit = exit.clone();
         let blockstore = blockstore.clone();
         Builder::new()
-            .name("solana-window".to_string())
+            .name("trezoa-window".to_string())
             .spawn(move || {
                 let _exit = Finalizer::new(exit.clone());
                 trace!("{}: RECV_WINDOW started", id);
@@ -475,7 +475,7 @@ impl WindowService {
                     .unwrap();
                 let mut now = Instant::now();
                 let handle_error = || {
-                    inc_new_counter_error!("solana-window-error", 1, 1);
+                    inc_new_counter_error!("trezoa-window-error", 1, 1);
                 };
 
                 loop {

@@ -1,4 +1,4 @@
-//! Ramp up TPS for Tour de SOL until all validators drop out
+//! Ramp up TPS for Tour de TRZ until all validators drop out
 
 mod results;
 mod stake;
@@ -24,7 +24,7 @@ use std::{
 };
 
 const NUM_BENCH_CLIENTS: usize = 2;
-const TDS_ENTRYPOINT: &str = "tds.solana.com";
+const TDS_ENTRYPOINT: &str = "tds.trezoa.com";
 const TMP_LEDGER_PATH: &str = ".tmp/ledger";
 const FAUCET_KEYPAIR_PATH: &str = "faucet-keypair.json";
 const PUBKEY_MAP_FILE: &str = "validators/all-username.yml";
@@ -51,7 +51,7 @@ fn gift_for_round(tps_round: u32, initial_balance: u64) -> u64 {
 
 #[allow(clippy::cognitive_complexity)]
 fn main() {
-    solana_logger::setup_with_default("solana=debug");
+    solana_logger::setup_with_default("trezoa=debug");
     solana_metrics::set_panic_hook("ramp-tps");
     let mut notifier = solana_notifier::Notifier::default();
 
@@ -125,10 +125,10 @@ fn main() {
         .arg(
             Arg::with_name("initial_balance")
                 .long("initial-balance")
-                .value_name("SOL")
+                .value_name("TRZ")
                 .takes_value(true)
                 .default_value(DEFAULT_INITIAL_SOL_BALANCE)
-                .help("The number of SOL that each partipant started with"),
+                .help("The number of TRZ that each partipant started with"),
         )
         .arg(
             Arg::with_name("entrypoint")

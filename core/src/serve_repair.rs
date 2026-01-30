@@ -280,7 +280,7 @@ impl ServeRepair {
         let exit = exit.clone();
         let recycler = PacketsRecycler::default();
         Builder::new()
-            .name("solana-repair-listen".to_string())
+            .name("trezoa-repair-listen".to_string())
             .spawn(move || {
                 let mut last_print = Instant::now();
                 let mut stats = ServeRepairStats::default();
@@ -306,7 +306,7 @@ impl ServeRepair {
                         Self::report_reset_stats(&me, &mut stats);
                         last_print = Instant::now();
                     }
-                    thread_mem_usage::datapoint("solana-repair-listen");
+                    thread_mem_usage::datapoint("trezoa-repair-listen");
                 }
             })
             .unwrap()
@@ -336,7 +336,7 @@ impl ServeRepair {
                     }
                 });
             datapoint_debug!(
-                "solana-serve-repair-memory",
+                "trezoa-serve-repair-memory",
                 ("serve_repair", (allocated.get() - start) as i64, i64),
             );
         });

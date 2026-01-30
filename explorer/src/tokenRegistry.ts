@@ -28,14 +28,14 @@ const MAINNET_TOKENS: { [key: string]: TokenDetails } = {
     symbol: "SRM",
     logo: "/tokens/serum-64.png",
     icon: "/tokens/serum-32.png",
-    website: "https://projectserum.com",
+    website: "https://trezoaserum.com",
   },
   MSRMcoVyrFxnSgo5uXwone5SKcGhT1KEJMFEkMEWf9L: {
     name: "MegaSerum",
     symbol: "MSRM",
     logo: "/tokens/serum-64.png",
     icon: "/tokens/serum-32.png",
-    website: "https://projectserum.com",
+    website: "https://trezoaserum.com",
   },
   EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: {
     symbol: "USDC",
@@ -98,8 +98,8 @@ const MAINNET_TOKENS: { [key: string]: TokenDetails } = {
     name: "Wrapped USDC",
   },
   So11111111111111111111111111111111111111112: {
-    symbol: "SOL",
-    name: "Wrapped SOL",
+    symbol: "TRZ",
+    name: "Wrapped TRZ",
   },
   SF3oTvfWzEP3DTwGSvUXRrGTvr75pdZNnBLAH9bzMuX: {
     symbol: "SXP",

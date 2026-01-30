@@ -148,7 +148,7 @@ function TokenAccountCard({
 
   let unit, balance;
   if (info.isNative) {
-    unit = "SOL";
+    unit = "TRZ";
     balance = (
       <>
         ◎
@@ -216,7 +216,7 @@ function TokenAccountCard({
         )}
         {info.rentExemptReserve && (
           <tr>
-            <td>Rent-exempt reserve (SOL)</td>
+            <td>Rent-exempt reserve (TRZ)</td>
             <td className="text-lg-right">
               <>
                 ◎

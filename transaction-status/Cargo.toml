@@ -1,10 +1,10 @@
 [package]
-name = "solana-transaction-status"
+name = "trezoa-transaction-status"
 version = "1.5.0"
-description = "Solana transaction status types"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana"
-homepage = "https://solana.com/"
+description = "Trezoa transaction status types"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+homepage = "https://trezoa.com/"
 license = "Apache-2.0"
 edition = "2018"
 
@@ -17,13 +17,13 @@ lazy_static = "1.4.0"
 serde = "1.0.112"
 serde_derive = "1.0.103"
 serde_json = "1.0.56"
-solana-account-decoder = { path = "../account-decoder", version = "1.5.0" }
-solana-sdk = { path = "../sdk", version = "1.5.0" }
-solana-runtime = { path = "../runtime", version = "1.5.0" }
-solana-stake-program = { path = "../programs/stake", version = "1.5.0" }
-solana-vote-program = { path = "../programs/vote", version = "1.5.0" }
-spl-memo-v1-0 = { package = "spl-memo", version = "=2.0.0", features = ["no-entrypoint"] }
-spl-token-v2-0 = { package = "spl-token", version = "=3.0.0", features = ["no-entrypoint"] }
+trezoa-account-decoder = { path = "../account-decoder", version = "1.5.0" }
+trezoa-sdk = { path = "../sdk", version = "1.5.0" }
+trezoa-runtime = { path = "../runtime", version = "1.5.0" }
+trezoa-stake-program = { path = "../programs/stake", version = "1.5.0" }
+trezoa-vote-program = { path = "../programs/vote", version = "1.5.0" }
+tpl-memo-v1-0 = { package = "tpl-memo", version = "=2.0.0", features = ["no-entrypoint"] }
+tpl-token-v2-0 = { package = "tpl-token", version = "=3.0.0", features = ["no-entrypoint"] }
 thiserror = "1.0"
 
 [package.metadata.docs.rs]

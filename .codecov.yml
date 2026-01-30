@@ -3,7 +3,7 @@ coverage:
   round: down
   precision: 1
   status:
-    project: off
+    trezoa: off
     patch: off
 
 comment:

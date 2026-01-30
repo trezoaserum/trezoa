@@ -33,7 +33,7 @@ impl Token {
         }
     }
 
-    pub fn sol(amount: u64) -> Self {
+    pub fn trz(amount: u64) -> Self {
         Self {
             amount,
             decimals: 9,
@@ -41,7 +41,7 @@ impl Token {
         }
     }
 
-    pub fn spl_token(amount: u64, decimals: u8) -> Self {
+    pub fn tpl_token(amount: u64, decimals: u8) -> Self {
         Self {
             amount,
             decimals,

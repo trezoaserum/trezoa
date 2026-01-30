@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 usage() {
     cat <<EOF
 
-Usage: do.sh action <project>
+Usage: do.sh action <trezoa>
 
 If relative_project_path is ommitted then action will
 be performed on all projects

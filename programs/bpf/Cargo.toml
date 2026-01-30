@@ -1,12 +1,12 @@
 [package]
-name = "solana-bpf-programs"
+name = "trezoa-bpf-programs"
 description = "Blockchain, Rebuilt for Scale"
 version = "1.5.0"
-documentation = "https://docs.rs/solana"
-homepage = "https://solana.com/"
+documentation = "https://docs.rs/trezoa"
+homepage = "https://trezoa.com/"
 readme = "README.md"
-repository = "https://github.com/solana-labs/solana"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
+repository = "https://github.com/trezoa-team/trezoa"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 license = "Apache-2.0"
 edition = "2018"
 publish = false
@@ -22,11 +22,11 @@ walkdir = "2"
 bincode = "1.1.4"
 byteorder = "1.3.2"
 elf = "0.0.10"
-solana-bpf-loader-program = { path = "../bpf_loader", version = "1.5.0" }
-solana-logger = { path = "../../logger", version = "1.5.0" }
-solana-measure = { path = "../../measure", version = "1.5.0" }
-solana-runtime = { path = "../../runtime", version = "1.5.0" }
-solana-sdk = { path = "../../sdk", version = "1.5.0" }
+trezoa-bpf-loader-program = { path = "../bpf_loader", version = "1.5.0" }
+trezoa-logger = { path = "../../logger", version = "1.5.0" }
+trezoa-measure = { path = "../../measure", version = "1.5.0" }
+trezoa-runtime = { path = "../../runtime", version = "1.5.0" }
+trezoa-sdk = { path = "../../sdk", version = "1.5.0" }
 solana_rbpf = "=0.2.1"
 
 [[bench]]
